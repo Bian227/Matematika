@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Materi - Matematika Kelas 11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        .math-formula {
+            background: linear-gradient(145deg, #f3f4f6, #ffffff);
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            font-family: monospace;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+        
+        .math-fraction {
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .math-fraction span {
+            display: block;
+        }
+        
+        .math-fraction .top {
+            border-bottom: 2px solid currentColor;
+            padding: 0 0.2rem;
+        }
+        
+        .math-sub {
+            font-size: 0.9rem;
+            vertical-align: sub;
+        }
+
+        /* Video Modal Styles */
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        
+        .video-modal.show {
+            display: flex;
+        }
+        
+        .video-container {
+            width: 90%;
+            max-width: 900px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transform: scale(0.9);
+            transition: transform 0.3s ease;
+        }
+        
+        .video-modal.show .video-container {
+            transform: scale(1);
+        }
+        
+        .video-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .video-content {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+            background: #000;
+        }
+        
+        .video-content iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .video-footer {
+            padding: 20px;
+            background: white;
+            border-top: 1px solid #e5e7eb;
+        }
+        
+        .close-btn {
+            cursor: pointer;
+            font-size: 24px;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+        
+        .watch-video-btn {
+            background: linear-gradient(135deg, #f97316, #f59e0b);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.3);
+        }
+        
+        .watch-video-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.4);
+        }
+        
+        .watch-video-btn i {
+            font-size: 18px;
+        }
+
+        .video-badge {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 12px;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-poppins">
+    <!-- Video Modal -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-container">
+            <div class="video-header">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                    <span>📺</span>
+                    <span id="videoTitle">Video Pembelajaran</span>
+                </h3>
+                <div class="close-btn" onclick="closeVideoModal()">×</div>
+            </div>
+            <div class="video-content">
+                <div id="videoPlayer">
+                    <!-- Video akan diisi oleh JavaScript -->
+                </div>
+            </div>
+            <div class="video-footer">
+                <p id="videoDescription" class="text-gray-600 text-sm"></p>
+                <div class="mt-3 flex items-center justify-between">
+                    <div class="flex items-center text-xs text-gray-400">
+                        <svg class="w-4 h-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span id="videoDuration"></span>
+                    </div>
+                    <span class="text-xs bg-red-100 text-red-600 px-3 py-1 rounded-full font-semibold">
+                        🔴 SUBSCRIBE
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <a href="materi.html" class="text-gray-700 hover:text-blue-600">
+                        <svg class="w-6 h-6 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        Kembali ke Materi
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userName" class="text-gray-700 font-medium"></span>
+                    <button onclick="logout()" class="text-red-600 hover:text-red-700">Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-4 pt-24 pb-20">
+        <div id="materiContent" class="bg-white rounded-2xl shadow-xl p-8">
+            <!-- Content will be loaded via JavaScript -->
+        </div>
+    </div>
+
+    <script>
+        const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+        if (!currentUser) {
+            window.location.href = 'login.html';
+        }
+        
+        document.getElementById('userName').textContent = currentUser.nama;
+        
+        function logout() {
+            localStorage.removeItem('currentUser');
+            window.location.href = 'index.html';
+        }
+        
+        // Get materi from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const materi = urlParams.get('materi');
+        
+        // Video URLs berdasarkan materi
+        const videoUrls = {
+            mean: {
+                url: "https://www.youtube.com/embed/HJqdq3Te5cs?si=V-kxVWSbhU_DlUKo",
+                title: "Cara Menghitung Mean (Rata-rata) - Matematika Kelas 11",
+                desc: "Video ini menjelaskan cara menghitung mean (rata-rata) dengan contoh soal dan pembahasan lengkap.",
+                duration: "12:45"
+            },
+            median: {
+                url: "https://www.youtube.com/embed/D-rpi126qPs?si=ZbcrH9Qbq5EaZeMC",
+                title: "Cara Menentukan Median (Nilai Tengah) - Matematika Kelas 11",
+                desc: "Pembahasan lengkap tentang median untuk data ganjil dan genap beserta contoh soalnya.",
+                duration: "15:30"
+            },
+            modus: {
+                url: "https://www.youtube.com/embed/GPMPpVfW8Fc?si=hZfEryDus6XKGvrZ",
+                title: "Cara Menentukan Modus - Matematika Kelas 11",
+                desc: "Video pembelajaran tentang modus, cara menentukannya, dan contoh soal latihan.",
+                duration: "10:15"
+            }
+        };
+        
+        const materiData = {
+            mean: {
+                title: 'Mean (Rata-rata)',
+                icon: '📈',
+                color: 'blue',
+                definition: 'Mean adalah nilai rata-rata dari sekumpulan data. Mean diperoleh dengan menjumlahkan seluruh nilai data kemudian dibagi dengan banyaknya data.',
+                formula: `
+                    <div class="space-y-4">
+                        <div class="math-formula">
+                            x̄ = <span class="math-fraction"><span class="top">Σx</span><span>n</span></span>
+                        </div>
+                        <div class="math-formula">
+                            x̄ = <span class="math-fraction"><span class="top">x₁ + x₂ + x₃ + ... + xₙ</span><span>n</span></span>
+                        </div>
+                        <div class="bg-white p-4 rounded-lg text-sm text-gray-600 text-left">
+                            <p><strong>Keterangan:</strong></p>
+                            <p>x̄ = mean (rata-rata)</p>
+                            <p>Σx = jumlah seluruh data</p>
+                            <p>n = banyaknya data</p>
+                        </div>
+                    </div>
+                `,
+                example: {
+                    soal: 'Nilai ulangan matematika Andi: 85, 90, 78, 92, 88. Berapakah mean dari nilai Andi?',
+                    jawaban: '86.6',
+                    pembahasan: 'Mean = (85 + 90 + 78 + 92 + 88) / 5 = 433 / 5 = 86.6'
+                },
+                tips: [
+                    'Pastikan semua data sudah tercakup dalam penjumlahan',
+                    'Cek kembali hasil pembagian',
+                    'Gunakan kalkulator untuk data yang banyak',
+                    'Mean sangat dipengaruhi oleh nilai ekstrem'
+                ],
+                latihan: [
+                    {
+                        soal: 'Data: 75, 80, 85, 90, 95. Hitung mean!',
+                        jawaban: '85'
+                    },
+                    {
+                        soal: 'Berat badan 5 siswa: 45, 48, 50, 52, 55 kg. Berapa rata-ratanya?',
+                        jawaban: '50 kg'
+                    }
+                ]
+            },
+            median: {
+                title: 'Median (Nilai Tengah)',
+                icon: '📉',
+                color: 'green',
+                definition: 'Median adalah nilai tengah dari sekumpulan data yang telah diurutkan dari nilai terkecil hingga terbesar.',
+                formula: `
+                    <div class="space-y-6">
+                        <div class="bg-white p-4 rounded-xl border-2 border-green-200">
+                            <h3 class="text-lg font-bold text-green-600 mb-3 text-center">📊 Data Ganjil</h3>
+                            <div class="math-formula">
+                                Me = X<sub class="math-sub">(n+1)/2</sub>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-2 text-center">
+                                Median adalah data ke-<strong>(n+1)/2</strong> setelah diurutkan
+                            </p>
+                            <div class="mt-3 p-3 bg-green-50 rounded-lg">
+                                <p class="text-sm font-medium">Contoh: n = 9</p>
+                                <p class="text-sm">Median = data ke-(9+1)/2 = data ke-5</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-xl border-2 border-green-200">
+                            <h3 class="text-lg font-bold text-green-600 mb-3 text-center">📊 Data Genap</h3>
+                            <div class="math-formula">
+                                Me = <span class="math-fraction"><span class="top">X<sub>n/2</sub> + X<sub>(n/2)+1</sub></span><span>2</span></span>
+                            </div>
+                            <p class="text-sm text-gray-600 mt-2 text-center">
+                                Median adalah rata-rata dari dua data tengah
+                            </p>
+                            <div class="mt-3 p-3 bg-green-50 rounded-lg">
+                                <p class="text-sm font-medium">Contoh: n = 10</p>
+                                <p class="text-sm">Median = (data ke-5 + data ke-6) / 2</p>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg text-sm text-gray-600 text-left">
+                            <p><strong>Keterangan:</strong></p>
+                            <p>Me = Median</p>
+                            <p>X = data ke-... setelah diurutkan</p>
+                            <p>n = banyaknya data</p>
+                        </div>
+                    </div>
+                `,
+                example: {
+                    soal: 'Data: 5,6,6,7,7,8,8,9,10. Tentukan median!',
+                    jawaban: '7',
+                    pembahasan: 'Data sudah urut, n=9 (ganjil). Median = data ke-(9+1)/2 = data ke-5 = 7'
+                },
+                tips: [
+                    'Urutkan data terlebih dahulu',
+                    'Perhatikan jumlah data ganjil atau genap',
+                    'Untuk data genap, jumlahkan dua nilai tengah lalu bagi dua',
+                    'Median tidak dipengaruhi nilai ekstrem'
+                ],
+                latihan: [
+                    {
+                        soal: 'Data: 2,4,6,8,10,12. Tentukan median!',
+                        jawaban: '7'
+                    },
+                    {
+                        soal: 'Nilai ulangan: 70,75,80,85,90,95. Berapa median?',
+                        jawaban: '82.5'
+                    }
+                ]
+            },
+            modus: {
+                title: 'Modus',
+                icon: '🔢',
+                color: 'purple',
+                definition: 'Modus adalah nilai yang paling sering muncul dalam sekumpulan data. Modus dapat digunakan untuk data kategorikal maupun numerikal.',
+                formula: `
+                    <div class="space-y-6">
+                        <div class="math-formula">
+                            Mo = nilai dengan frekuensi tertinggi
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-xl border-2 border-purple-200">
+                            <h3 class="text-lg font-bold text-purple-600 mb-3 text-center">Contoh Tabel Frekuensi</h3>
+                            <table class="w-full">
+                                <thead class="bg-purple-100">
+                                    <tr>
+                                        <th class="p-2 text-left">Nilai</th>
+                                        <th class="p-2 text-left">Frekuensi</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr class="border-b">
+                                        <td class="p-2">4</td>
+                                        <td class="p-2">1</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2">5</td>
+                                        <td class="p-2">1</td>
+                                    </tr>
+                                    <tr class="border-b bg-yellow-50">
+                                        <td class="p-2 font-bold">7</td>
+                                        <td class="p-2 font-bold text-purple-600">3 ← Tertinggi</td>
+                                    </tr>
+                                    <tr class="border-b">
+                                        <td class="p-2">8</td>
+                                        <td class="p-2">1</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="p-2">9</td>
+                                        <td class="p-2">1</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p class="text-sm text-center mt-3 text-gray-600">Modus = 7 (muncul 3 kali)</p>
+                        </div>
+                        
+                        <div class="bg-white p-4 rounded-lg text-sm text-gray-600 text-left">
+                            <p><strong>Keterangan:</strong></p>
+                            <p>Mo = Modus</p>
+                            <p>Modus bisa lebih dari satu (bimodal/multimodal)</p>
+                            <p>Data bisa tidak memiliki modus</p>
+                        </div>
+                    </div>
+                `,
+                example: {
+                    soal: 'Data: 4,5,6,6,7,7,7,8,9. Tentukan modus!',
+                    jawaban: '7',
+                    pembahasan: 'Hitung frekuensi: 4(1), 5(1), 6(2), 7(3), 8(1), 9(1). Frekuensi tertinggi adalah 7 yang muncul 3 kali.'
+                },
+                tips: [
+                    'Kelompokkan data yang nilainya sama',
+                    'Hitung frekuensi setiap nilai',
+                    'Modus bisa lebih dari satu (bimodal/multimodal)',
+                    'Data bisa tidak memiliki modus'
+                ],
+                latihan: [
+                    {
+                        soal: 'Data: 2,2,3,4,4,4,5,5,6. Tentukan modus!',
+                        jawaban: '4'
+                    },
+                    {
+                        soal: 'Warna favorit: merah, biru, merah, hijau, merah, biru, kuning. Modus warna?',
+                        jawaban: 'Merah'
+                    }
+                ]
+            }
+        };
+        
+        // Fungsi untuk membuka modal video
+        function openVideoModal() {
+            const video = videoUrls[materi];
+            const modal = document.getElementById('videoModal');
+            const videoPlayer = document.getElementById('videoPlayer');
+            const videoTitle = document.getElementById('videoTitle');
+            const videoDesc = document.getElementById('videoDescription');
+            const videoDuration = document.getElementById('videoDuration');
+            
+            // Set video content
+            videoPlayer.innerHTML = `
+                <iframe 
+                    src="${video.url}&autoplay=1" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            `;
+            
+            videoTitle.textContent = video.title;
+            videoDesc.textContent = video.desc;
+            videoDuration.textContent = `Durasi: ${video.duration} menit`;
+            
+            modal.classList.add('show');
+        }
+
+        // Fungsi untuk menutup modal video
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const videoPlayer = document.getElementById('videoPlayer');
+            
+            // Stop video dengan menghapus iframe
+            videoPlayer.innerHTML = '';
+            modal.classList.remove('show');
+        }
+
+        // Tutup modal jika klik di luar container
+        document.getElementById('videoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeVideoModal();
+            }
+        });
+
+        // Tutup modal dengan tombol ESC
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                closeVideoModal();
+            }
+        });
+        
+        function loadMateri() {
+            const data = materiData[materi];
+            if (!data) {
+                window.location.href = 'materi.html';
+                return;
+            }
+            
+            const colors = {
+                blue: {
+                    bg: 'bg-blue-50',
+                    text: 'text-blue-600',
+                    border: 'border-blue-200',
+                    button: 'bg-blue-600 hover:bg-blue-700'
+                },
+                green: {
+                    bg: 'bg-green-50',
+                    text: 'text-green-600',
+                    border: 'border-green-200',
+                    button: 'bg-green-600 hover:bg-green-700'
+                },
+                purple: {
+                    bg: 'bg-purple-50',
+                    text: 'text-purple-600',
+                    border: 'border-purple-200',
+                    button: 'bg-purple-600 hover:bg-purple-700'
+                }
+            };
+            
+            const color = colors[data.color];
+            
+            const content = `
+                <div class="text-center mb-8">
+                    <span class="text-6xl mb-4 inline-block">${data.icon}</span>
+                    <h1 class="text-4xl font-bold ${color.text} mb-2">${data.title}</h1>
+                </div>
+                
+                <div class="${color.bg} p-6 rounded-xl mb-8">
+                    <h2 class="text-xl font-bold mb-3">📖 Pengertian</h2>
+                    <p class="text-gray-700">${data.definition}</p>
+                </div>
+                
+                <div class="bg-gray-50 p-6 rounded-xl mb-8">
+                    <h2 class="text-xl font-bold mb-3">📐 Rumus</h2>
+                    <div class="flex justify-center">
+                        ${data.formula}
+                    </div>
+                </div>
+                
+                <div class="bg-white border-2 ${color.border} p-6 rounded-xl mb-8">
+                    <div class="flex items-center justify-between mb-4">
+                        <h2 class="text-xl font-bold">✏️ Contoh Soal</h2>
+                        <!-- Tombol Tonton Video -->
+                        <button onclick="openVideoModal()" class="watch-video-btn">
+                            <i>📺</i>
+                            <span>Tonton Video Pembelajaran</span>
+                            <i>▶️</i>
+                        </button>
+                    </div>
+                    
+                    <p class="font-medium mb-2">Soal:</p>
+                    <p class="mb-4">${data.example.soal}</p>
+                    
+                    <p class="font-medium mb-2">Jawaban:</p>
+                    <p class="text-2xl font-bold ${color.text} mb-4">${data.example.jawaban}</p>
+                    
+                    <p class="font-medium mb-2">Pembahasan:</p>
+                    <p>${data.example.pembahasan}</p>
+                    
+                    <!-- Video Badge -->
+                    <div class="mt-4 flex items-center gap-2 text-sm text-gray-500">
+                        <span class="video-badge">
+                            <span>▶️</span>
+                            Tersedia Video Pembelajaran
+                        </span>
+                        <span>Klik tombol di atas untuk menonton</span>
+                    </div>
+                </div>
+                
+                <div class="bg-yellow-50 p-6 rounded-xl mb-8">
+                    <h2 class="text-xl font-bold mb-3">💡 Tips & Trik</h2>
+                    <ul class="list-disc list-inside space-y-2">
+                        ${data.tips.map(tip => `<li>${tip}</li>`).join('')}
+                    </ul>
+                </div>
+                
+                <div class="bg-white p-6 rounded-xl mb-8">
+                    <h2 class="text-xl font-bold mb-3">📝 Latihan Soal</h2>
+                    <div class="space-y-4">
+                        ${data.latihan.map((l, i) => `
+                            <div class="border-b pb-4">
+                                <p class="font-medium">${i+1}. ${l.soal}</p>
+                                <p class="text-green-600 mt-2">✓ Jawaban: ${l.jawaban}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <a href="quest.html?materi=${materi}" class="inline-block ${color.button} text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-lg transition transform hover:scale-105">
+                        Mulai Quest ${data.title}
+                    </a>
+                </div>
+            `;
+            
+            document.getElementById('materiContent').innerHTML = content;
+        }
+        
+        loadMateri();
+    </script>
+</body>
+</html>

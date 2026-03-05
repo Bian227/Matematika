@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verifikasi Guru - SMKN 12 Jakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/email.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 font-poppins">
+    <div class="min-h-screen flex items-center justify-center p-4">
+        <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl p-8">
+            <div class="text-center mb-8">
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-600 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <span class="text-4xl text-white">📧</span>
+                </div>
+                <h2 class="text-3xl font-bold text-gray-800">Verifikasi Email</h2>
+                <p class="text-gray-600 mt-2">Masukkan kode 6 digit yang telah dikirim ke:</p>
+                <p id="emailDisplay" class="text-lg font-semibold text-blue-600 mt-2 bg-blue-50 px-4 py-2 rounded-lg"></p>
+            </div>
+            
+            <form id="verifyForm" class="space-y-6">
+                <!-- INPUT MANUAL 6 DIGIT - TIDAK AUTO FILL -->
+                <div>
+                    <label class="block text-gray-700 font-medium mb-2">Kode Verifikasi</label>
+                    <div class="flex justify-between gap-2">
+                        <input type="text" id="code1" maxlength="1" 
+                            class="w-14 h-14 text-center text-2xl font-bold border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                            onkeyup="moveToNext(this, 'code2')" autocomplete="off">
+                        <input type="text" id="code2" maxlength="1" 
+                            class="w-14 h-14 text-center text-2xl font-bold border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                            onkeyup="moveToNext(this, 'code3')" autocomplete="off">
+                        <input type="text" id="code3" maxlength="1" 
+                            class="w-14 h-14 text-center text-2xl font-bold border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                            onkeyup="moveToNext(this, 'code4')" autocomplete="off">
+                        <input type="text" id="code4" maxlength="1" 
+                            class="w-14 h-14 text-center text-2xl font-bold border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                            onkeyup="moveToNext(this, 'code5')" autocomplete="off">
+                        <input type="text" id="code5" maxlength="1" 
+                            class="w-14 h-14 text-center text-2xl font-bold border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                            onkeyup="moveToNext(this, 'code6')" autocomplete="off">
+                        <input type="text" id="code6" maxlength="1" 
+                            class="w-14 h-14 text-center text-2xl font-bold border-2 border-gray-300 rounded-xl focus:border-blue-500 focus:ring-2 focus:ring-blue-200 transition"
+                            onkeyup="moveToNext(this, 'done')" autocomplete="off">
+                    </div>
+                </div>
+                
+                <button type="submit" 
+                    class="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-4 rounded-xl font-bold text-lg hover:from-blue-700 hover:to-indigo-700 transition shadow-lg">
+                    Verifikasi Akun
+                </button>
+            </form>
+            
+            <div class="mt-6 text-center">
+                <p class="text-sm text-gray-600">Tidak menerima kode?</p>
+                <button onclick="resendCode()" class="text-blue-600 hover:text-blue-700 font-semibold mt-2 px-6 py-2 bg-blue-50 rounded-lg hover:bg-blue-100 transition">
+                    Kirim Ulang Kode
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Tampilkan email yang didaftarkan
+        const pending = JSON.parse(localStorage.getItem('pendingTeacher') || '{}');
+        if (pending.email) {
+            document.getElementById('emailDisplay').innerHTML = pending.email;
+        }
+
+        // Pindah ke input berikutnya
+        function moveToNext(current, nextId) {
+            if (current.value.length >= current.maxLength) {
+                if (nextId === 'done') {
+                    document.getElementById('code6').blur();
+                } else {
+                    document.getElementById(nextId).focus();
+                }
+            }
+        }
+
+        // HAPUS SEMUA AUTO FILL/PASTE
+        window.onload = function() {
+            // Kosongkan semua input
+            for (let i = 1; i <= 6; i++) {
+                document.getElementById(`code${i}`).value = '';
+            }
+            document.getElementById('code1').focus();
+        };
+
+        document.getElementById('verifyForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Ambil kode dari input manual
+            const code1 = document.getElementById('code1').value;
+            const code2 = document.getElementById('code2').value;
+            const code3 = document.getElementById('code3').value;
+            const code4 = document.getElementById('code4').value;
+            const code5 = document.getElementById('code5').value;
+            const code6 = document.getElementById('code6').value;
+            
+            const inputCode = `${code1}${code2}${code3}${code4}${code5}${code6}`;
+            
+            if (inputCode.length !== 6) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Kode Tidak Lengkap',
+                    text: 'Masukkan 6 digit kode verifikasi',
+                    confirmButtonColor: '#3B82F6'
+                });
+                return;
+            }
+
+            // CEK KODE VERIFIKASI
+            const pending = JSON.parse(localStorage.getItem('pendingTeacher') || '{}');
+            const savedCode = pending.verificationCode;
+            
+            if (inputCode === savedCode) {
+                try {
+                    // Buat akun guru
+                    const users = JSON.parse(localStorage.getItem('users') || '[]');
+                    
+                    const newTeacher = {
+                        id: Date.now(),
+                        nama: pending.nama,
+                        email: pending.email,
+                        password: pending.password,
+                        role: 'guru',
+                        verified: true,
+                        absen: users.filter(u => u.role === 'guru').length + 1,
+                        tanggalDaftar: new Date().toISOString(),
+                        lastLogin: new Date().toISOString()
+                    };
+
+                    users.push(newTeacher);
+                    localStorage.setItem('users', JSON.stringify(users));
+                    localStorage.removeItem('pendingTeacher');
+                    
+                    // Auto login
+                    Auth.setCurrentUser(newTeacher);
+                    
+                    Swal.fire({
+                        icon: 'success',
+                        title: '✅ Verifikasi Berhasil!',
+                        text: 'Selamat datang, ' + newTeacher.nama,
+                        timer: 2000,
+                        showConfirmButton: false
+                    }).then(() => {
+                        window.location.href = 'guru-dashboard.html';
+                    });
+                    
+                } catch (error) {
+                    Swal.fire({
+                        icon: 'error',
+                        title: 'Error',
+                        text: error.message,
+                        confirmButtonColor: '#EF4444'
+                    });
+                }
+            } else {
+                Swal.fire({
+                    icon: 'error',
+                    title: '❌ Kode Salah',
+                    text: 'Kode verifikasi yang Anda masukkan tidak sesuai',
+                    confirmButtonColor: '#EF4444'
+                });
+                
+                // Reset input
+                for (let i = 1; i <= 6; i++) {
+                    document.getElementById(`code${i}`).value = '';
+                }
+                document.getElementById('code1').focus();
+            }
+        });
+
+        function resendCode() {
+            const pending = JSON.parse(localStorage.getItem('pendingTeacher') || '{}');
+            
+            Swal.fire({
+                icon: 'info',
+                title: '📧 Kirim Ulang Kode',
+                text: 'Kode verifikasi baru akan dikirim ke email Anda',
+                showCancelButton: true,
+                confirmButtonText: 'Kirim',
+                cancelButtonText: 'Batal',
+                confirmButtonColor: '#3B82F6'
+            }).then(async (result) => {
+                if (result.isConfirmed) {
+                    try {
+                        await EmailService.resendVerificationCode(pending.email);
+                        // Tidak menampilkan kode
+                    } catch (error) {
+                        Swal.fire({
+                            icon: 'error',
+                            title: 'Gagal',
+                            text: 'Gagal mengirim ulang kode'
+                        });
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

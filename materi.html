@@ -1,0 +1,1072 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi - Matematika Kelas 11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/notification.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 280px;
+            background: white;
+            box-shadow: 4px 0 30px rgba(0, 0, 0, 0.08);
+            z-index: 40;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            transition: margin-left 0.3s ease;
+        }
+        
+        @media (max-width: 768px) {
+            .sidebar-nav {
+                transform: translateX(-100%);
+            }
+            .sidebar-nav.show {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            margin: 4px 12px;
+            border-radius: 12px;
+            color: #4b5563;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-item:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 10px 15px -3px rgba(102, 126, 234, 0.3);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .nav-item i {
+            width: 24px;
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background: white;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            padding: 12px 30px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+        
+        /* Profile Section */
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .profile-photo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .profile-photo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.6);
+        }
+        
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: absolute;
+            right: 30px;
+            top: 80px;
+            width: 300px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .profile-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        /* Materi Cards */
+        .materi-card {
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .materi-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 40px -10px rgba(59, 130, 246, 0.3);
+            border-color: #3b82f6;
+        }
+        
+        .tip-card {
+            transition: all 0.3s ease;
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .tip-card:hover {
+            transform: translateY(-5px);
+            border-color: #3b82f6;
+            box-shadow: 0 12px 24px -8px rgba(59, 130, 246, 0.15);
+        }
+        
+        /* Hero Section dengan Background Pattern */
+        .hero-gradient {
+            background: linear-gradient(135deg, #4158D0 0%, #C850C0 50%, #FFCC70 100%);
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            right: -50%;
+            bottom: -50%;
+            background-image: url('SMKN 12 JAKARTA.png');
+            background-size: 300px;
+            background-repeat: repeat;
+            transform: rotate(15deg);
+            opacity: 0.08;
+            animation: slideBg 40s linear infinite;
+        }
+        
+        @keyframes slideBg {
+            0% { transform: rotate(15deg) translate(0, 0); }
+            100% { transform: rotate(15deg) translate(-300px, -300px); }
+        }
+        
+        .hero-gradient::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 30% 50%, rgba(0,0,0,0.2) 0%, transparent 60%);
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            left: 20px;
+            top: 15px;
+            z-index: 50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -5px rgba(102, 126, 234, 0.4);
+        }
+        
+        @media (max-width: 768px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        .bg-pattern {
+            background-color: #f8fafc;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%233b82f6' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .role-badge-hero {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Mobile Menu Button -->
+    <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div id="sidebarNav" class="sidebar-nav">
+        <div class="p-6 border-b border-gray-100 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <img src="SMKN 12 JAKARTA.png" alt="SMKN 12 Jakarta" class="w-20 h-20 object-contain">
+            </div>
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                MathEdu
+            </h1>
+            <p class="text-xs text-gray-500 mt-2">SMKN 12 Jakarta</p>
+        </div>
+        
+        <div class="py-6">
+            <a href="home.html" class="nav-item">
+                <i>🏠</i>
+                <span>Home</span>
+            </a>
+            <a href="materi.html" class="nav-item active">
+                <i>📚</i>
+                <span>Materi</span>
+            </a>
+            <a href="quest.html" class="nav-item">
+                <i>🎯</i>
+                <span>Quest</span>
+            </a>
+            <a href="history.html" class="nav-item">
+                <i>📊</i>
+                <span>History</span>
+            </a>
+            <a href="grup-diskusi.html" class="nav-item relative">
+                <i>💬</i>
+                <span>Diskusi</span>
+                <span class="absolute right-4 bg-red-500 text-white text-[10px] px-2 py-1 rounded-full animate-pulse">NEW</span>
+            </a>
+        </div>
+        
+        <div class="absolute bottom-0 w-full p-6 border-t border-gray-100 bg-gray-50">
+            <div class="text-xs text-gray-500 text-center space-y-1">
+                <p>© 2024 MathEdu</p>
+                <p>Versi 2.0.0</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar with Profile -->
+        <div class="top-bar">
+            <div class="profile-section">
+                <!-- Notification Bell -->
+                <div class="relative">
+                    <button onclick="toggleNotification()" class="relative p-3 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-xl transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                        </svg>
+                        <span id="notifBadge" class="absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden"></span>
+                    </button>
+                    <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50"></div>
+                </div>
+                
+                <!-- Profile Photo -->
+                <div class="relative profile-container">
+                    <img 
+                        id="profilePhoto" 
+                        src="" 
+                        alt="Profile" 
+                        class="profile-photo"
+                        onclick="toggleProfileDropdown()"
+                        onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?name=' + encodeURIComponent(user?.nama || 'User') + '&background=667eea&color=fff&size=128'"
+                    >
+                    
+                    <!-- Profile Dropdown -->
+                    <div id="profileDropdown" class="profile-dropdown">
+                        <div class="p-4 border-b">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-14 h-14 rounded-full overflow-hidden border-3 border-blue-500">
+                                    <img id="dropdownProfilePhoto" src="" alt="Profile" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <p id="dropdownUserName" class="font-semibold text-gray-800 text-lg"></p>
+                                    <p id="dropdownUserEmail" class="text-xs text-gray-500"></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-3">
+                            <a href="profile.html" class="flex items-center space-x-3 px-4 py-3 hover:bg-gray-50 rounded-xl transition">
+                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                                <span class="text-sm text-gray-700 font-medium">Lihat Profile</span>
+                            </a>
+                            
+                           
+                            
+                            <div class="border-t my-2"></div>
+                            
+                            <button onclick="handleLogout()" class="w-full flex items-center space-x-3 px-4 py-3 hover:bg-red-50 rounded-xl transition text-left">
+                                <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                                </svg>
+                                <span class="text-sm text-red-600 font-medium">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Section dengan Background Pattern -->
+        <div class="hero-gradient text-white relative">
+            <div class="max-w-7xl mx-auto px-4 py-16 relative z-10">
+                <div class="text-center">
+                    <!-- Role badge -->
+                    <div id="roleBadgeHero" class="role-badge-hero">
+                        <!-- Akan diisi JavaScript -->
+                    </div>
+                    
+                    <h2 class="text-5xl font-bold mb-4">Materi Pembelajaran</h2>
+                    <p class="text-xl text-white/90 max-w-2xl mx-auto">
+                        Pelajari konsep Mean, Median, dan Modus dengan penjelasan yang mudah dipahami dan contoh soal interaktif
+                    </p>
+                    
+                    <!-- Stats -->
+                    <div class="flex justify-center space-x-8 mt-8">
+                        <div class="text-center">
+                            <div class="text-3xl font-bold">30+</div>
+                            <div class="text-sm text-white/80">Soal Latihan</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold">3</div>
+                            <div class="text-sm text-white/80">Materi Pokok</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-3xl font-bold">20s</div>
+                            <div class="text-sm text-white/80">Timer/Soal</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Section -->
+        <div class="max-w-7xl mx-auto px-4 pb-20">
+            <!-- Progress Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 -mt-12 relative z-20 mb-16">
+                <div class="bg-white rounded-2xl p-6 shadow-xl border border-gray-100">
+                    <div class="flex items-center">
+                        <div class="bg-gradient-to-br from-blue-500 to-blue-600 w-14 h-14 rounded-xl flex items-center justify-center mr-4">
+                            <span class="text-2xl text-white">📈</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Progress Mean</p>
+                            <p id="meanProgress" class="text-2xl font-bold text-gray-800">Belum</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 shadow-xl border border-gray-100">
+                    <div class="flex items-center">
+                        <div class="bg-gradient-to-br from-green-500 to-green-600 w-14 h-14 rounded-xl flex items-center justify-center mr-4">
+                            <span class="text-2xl text-white">📉</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Progress Median</p>
+                            <p id="medianProgress" class="text-2xl font-bold text-gray-800">Belum</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-2xl p-6 shadow-xl border border-gray-100">
+                    <div class="flex items-center">
+                        <div class="bg-gradient-to-br from-purple-500 to-purple-600 w-14 h-14 rounded-xl flex items-center justify-center mr-4">
+                            <span class="text-2xl text-white">🔢</span>
+                        </div>
+                        <div>
+                            <p class="text-sm text-gray-500">Progress Modus</p>
+                            <p id="modusProgress" class="text-2xl font-bold text-gray-800">Belum</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Grid Materi -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-16">
+                <!-- Card Mean -->
+                <div class="materi-card bg-white rounded-2xl shadow-xl overflow-hidden group">
+                    <div class="bg-gradient-to-r from-blue-500 to-blue-600 p-6 text-white relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-24 h-24 bg-white/20 rounded-full blur-2xl"></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="text-6xl group-hover:scale-110 transition transform">📈</span>
+                            <span class="text-sm bg-white/30 backdrop-blur text-white px-4 py-2 rounded-full font-semibold border border-white/30">
+                                10 Soal
+                            </span>
+                        </div>
+                        <h3 class="text-3xl font-bold mt-4 relative z-10">Mean</h3>
+                        <p class="text-blue-100 text-lg relative z-10">Rata-rata</p>
+                        
+                        <!-- Progress bar -->
+                        <div class="mt-4 bg-white/20 rounded-full h-2 relative z-10">
+                            <div id="meanProgressBar" class="bg-white rounded-full h-2 w-0 transition-all duration-1000"></div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Pelajari cara menghitung nilai rata-rata dari sekumpulan data. Mean adalah jumlah seluruh data dibagi banyaknya data.
+                        </p>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                                <span class="text-xs text-gray-500">Tersedia video</span>
+                            </div>
+                            <a href="materi-detail.html?materi=mean" class="inline-flex items-center bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 transition transform hover:scale-105 shadow-lg">
+                                <span>Pelajari</span>
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card Median -->
+                <div class="materi-card bg-white rounded-2xl shadow-xl overflow-hidden group">
+                    <div class="bg-gradient-to-r from-green-500 to-green-600 p-6 text-white relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-24 h-24 bg-white/20 rounded-full blur-2xl"></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="text-6xl group-hover:scale-110 transition transform">📉</span>
+                            <span class="text-sm bg-white/30 backdrop-blur text-white px-4 py-2 rounded-full font-semibold border border-white/30">
+                                10 Soal
+                            </span>
+                        </div>
+                        <h3 class="text-3xl font-bold mt-4 relative z-10">Median</h3>
+                        <p class="text-green-100 text-lg relative z-10">Nilai Tengah</p>
+                        
+                        <!-- Progress bar -->
+                        <div class="mt-4 bg-white/20 rounded-full h-2 relative z-10">
+                            <div id="medianProgressBar" class="bg-white rounded-full h-2 w-0 transition-all duration-1000"></div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Temukan nilai tengah dari data yang telah diurutkan. Median membagi data menjadi dua bagian yang sama.
+                        </p>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                                <span class="text-xs text-gray-500">Tersedia video</span>
+                            </div>
+                            <a href="materi-detail.html?materi=median" class="inline-flex items-center bg-green-600 text-white px-6 py-3 rounded-lg hover:bg-green-700 transition transform hover:scale-105 shadow-lg">
+                                <span>Pelajari</span>
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Card Modus -->
+                <div class="materi-card bg-white rounded-2xl shadow-xl overflow-hidden group">
+                    <div class="bg-gradient-to-r from-purple-500 to-purple-600 p-6 text-white relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-24 h-24 bg-white/20 rounded-full blur-2xl"></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="text-6xl group-hover:scale-110 transition transform">🔢</span>
+                            <span class="text-sm bg-white/30 backdrop-blur text-white px-4 py-2 rounded-full font-semibold border border-white/30">
+                                10 Soal
+                            </span>
+                        </div>
+                        <h3 class="text-3xl font-bold mt-4 relative z-10">Modus</h3>
+                        <p class="text-purple-100 text-lg relative z-10">Nilai Sering Muncul</p>
+                        
+                        <!-- Progress bar -->
+                        <div class="mt-4 bg-white/20 rounded-full h-2 relative z-10">
+                            <div id="modusProgressBar" class="bg-white rounded-full h-2 w-0 transition-all duration-1000"></div>
+                        </div>
+                    </div>
+                    <div class="p-6">
+                        <p class="text-gray-600 mb-4 leading-relaxed">
+                            Cari nilai yang paling sering muncul dalam data. Modus bisa lebih dari satu atau tidak ada sama sekali.
+                        </p>
+                        
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                                <span class="text-xs text-gray-500">Tersedia video</span>
+                            </div>
+                            <a href="materi-detail.html?materi=modus" class="inline-flex items-center bg-purple-600 text-white px-6 py-3 rounded-lg hover:bg-purple-700 transition transform hover:scale-105 shadow-lg">
+                                <span>Pelajari</span>
+                                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tips & Trik Section -->
+            <div class="bg-pattern rounded-3xl p-8 mb-16">
+                <div class="text-center mb-10">
+                    <span class="bg-yellow-100 text-yellow-600 px-6 py-2 rounded-full text-sm font-semibold inline-block mb-4">
+                        💡 TIPS & TRIK
+                    </span>
+                    <h3 class="text-3xl font-bold text-gray-800 mb-2">
+                        Panduan Cepat Mengerjakan Soal
+                    </h3>
+                    <p class="text-gray-600">Tips dan trik untuk memudahkanmu memahami dan mengerjakan soal statistika</p>
+                </div>
+                
+                <!-- Tips Mean, Median, Modus -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                    <!-- Tips Mean -->
+                    <div class="tip-card rounded-2xl p-6 relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-20 h-20 bg-blue-100 rounded-full opacity-50"></div>
+                        <div class="relative z-10">
+                            <div class="bg-blue-600 w-14 h-14 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
+                                <span class="text-3xl text-white">📈</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-blue-600 mb-3">Tips Mean</h4>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-start">
+                                    <span class="text-blue-600 mr-2">✓</span>
+                                    <span>Jumlahkan semua nilai dengan teliti</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-blue-600 mr-2">✓</span>
+                                    <span>Bagi dengan banyaknya data (n)</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-blue-600 mr-2">✓</span>
+                                    <span>Gunakan kalkulator untuk data besar</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-blue-600 mr-2">✓</span>
+                                    <span>Periksa kembali hasil pembagian</span>
+                                </li>
+                            </ul>
+                            
+                            <div class="mt-4 p-3 bg-blue-50 rounded-xl">
+                                <p class="text-sm font-semibold text-blue-700">Contoh Cepat:</p>
+                                <p class="text-xs text-gray-600 mt-1">Data: 5,7,9,11,13</p>
+                                <p class="text-xs text-gray-600">Mean = (5+7+9+11+13)/5 = 45/5 = 9</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tips Median -->
+                    <div class="tip-card rounded-2xl p-6 relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-20 h-20 bg-green-100 rounded-full opacity-50"></div>
+                        <div class="relative z-10">
+                            <div class="bg-green-600 w-14 h-14 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
+                                <span class="text-3xl text-white">📉</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-green-600 mb-3">Tips Median</h4>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-start">
+                                    <span class="text-green-600 mr-2">✓</span>
+                                    <span>Urutkan data dari terkecil ke terbesar</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-green-600 mr-2">✓</span>
+                                    <span>Cek jumlah data ganjil atau genap</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-green-600 mr-2">✓</span>
+                                    <span>Ganjil: ambil data ke-(n+1)/2</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-green-600 mr-2">✓</span>
+                                    <span>Genap: rata-rata dua data tengah</span>
+                                </li>
+                            </ul>
+                            
+                            <div class="mt-4 p-3 bg-green-50 rounded-xl">
+                                <p class="text-sm font-semibold text-green-700">Contoh Cepat:</p>
+                                <p class="text-xs text-gray-600 mt-1">Data genap: 2,4,6,8,10,12</p>
+                                <p class="text-xs text-gray-600">Median = (6+8)/2 = 7</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Tips Modus -->
+                    <div class="tip-card rounded-2xl p-6 relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 w-20 h-20 bg-purple-100 rounded-full opacity-50"></div>
+                        <div class="relative z-10">
+                            <div class="bg-purple-600 w-14 h-14 rounded-2xl flex items-center justify-center mb-4 shadow-lg">
+                                <span class="text-3xl text-white">🔢</span>
+                            </div>
+                            <h4 class="text-xl font-bold text-purple-600 mb-3">Tips Modus</h4>
+                            <ul class="space-y-3 text-gray-700">
+                                <li class="flex items-start">
+                                    <span class="text-purple-600 mr-2">✓</span>
+                                    <span>Kelompokkan nilai yang sama</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-purple-600 mr-2">✓</span>
+                                    <span>Hitung frekuensi setiap nilai</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-purple-600 mr-2">✓</span>
+                                    <span>Nilai dengan frekuensi tertinggi</span>
+                                </li>
+                                <li class="flex items-start">
+                                    <span class="text-purple-600 mr-2">✓</span>
+                                    <span>Bisa lebih dari satu (bimodal)</span>
+                                </li>
+                            </ul>
+                            
+                            <div class="mt-4 p-3 bg-purple-50 rounded-xl">
+                                <p class="text-sm font-semibold text-purple-700">Contoh Cepat:</p>
+                                <p class="text-xs text-gray-600 mt-1">Data: 2,2,3,4,4,4,5</p>
+                                <p class="text-xs text-gray-600">Modus = 4 (muncul 3 kali)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tips Tambahan -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-blue-500">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <span class="bg-blue-100 text-blue-600 w-8 h-8 rounded-full flex items-center justify-center mr-3">📊</span>
+                            Kapan Menggunakan Mean, Median, atau Modus?
+                        </h4>
+                        <div class="space-y-3">
+                            <div class="flex items-start">
+                                <span class="text-blue-600 font-bold mr-2">Mean:</span>
+                                <span class="text-sm text-gray-700">Gunakan jika data terdistribusi normal dan tidak ada nilai ekstrem</span>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-green-600 font-bold mr-2">Median:</span>
+                                <span class="text-sm text-gray-700">Gunakan jika ada nilai pencilan atau data tidak simetris</span>
+                            </div>
+                            <div class="flex items-start">
+                                <span class="text-purple-600 font-bold mr-2">Modus:</span>
+                                <span class="text-sm text-gray-700">Gunakan untuk data kategorikal atau ingin tahu nilai paling populer</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-white rounded-2xl p-6 shadow-lg border-l-4 border-yellow-500">
+                        <h4 class="text-lg font-bold text-gray-800 mb-4 flex items-center">
+                            <span class="bg-yellow-100 text-yellow-600 w-8 h-8 rounded-full flex items-center justify-center mr-3">🧠</span>
+                            Trik Menghafal Cepat
+                        </h4>
+                        <div class="space-y-2">
+                            <p class="text-sm text-gray-700"><span class="font-bold text-blue-600">Mean</span> → "Rata-rata" (jumlah semua)</p>
+                            <p class="text-sm text-gray-700"><span class="font-bold text-green-600">Median</span> → "Tengah" (nilai tengah)</p>
+                            <p class="text-sm text-gray-700"><span class="font-bold text-purple-600">Modus</span> → "Mode" / "Sering Muncul"</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Call to Action -->
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-3xl p-8 text-white text-center shadow-2xl">
+                <h3 class="text-2xl font-bold mb-3">Siap menguji pemahamanmu?</h3>
+                <p class="text-blue-100 mb-6">Kerjakan soal-soal interaktif dan lihat skormu langsung!</p>
+                <a href="quest.html" class="inline-block bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg hover:shadow-2xl transition transform hover:scale-105">
+                    Mulai Quest Sekarang
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Clock Widget -->
+    <div id="clockWidget" class="fixed bottom-6 right-6 z-50">
+        <button onclick="toggleClock()" class="w-14 h-14 rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-2xl hover:shadow-xl transition-all duration-300 flex items-center justify-center hover:scale-110">
+            <svg id="clockIcon" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+        </button>
+        
+        <div id="clockPanel" class="hidden mt-3">
+            <div class="bg-white/95 backdrop-blur-lg rounded-2xl shadow-2xl p-6 border border-slate-200 w-80">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 flex items-center justify-center">
+                            <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-bold text-slate-800">Waktu Operasional</h3>
+                    </div>
+                    <button onclick="toggleClock()" class="text-slate-400 hover:text-slate-600 transition">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                
+                <div class="space-y-3">
+                    <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+                        <span class="text-xs text-slate-500 flex items-center gap-1">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            Tanggal
+                        </span>
+                        <span id="currentDateFooter" class="text-sm font-semibold text-slate-800">Loading...</span>
+                    </div>
+                    
+                    <div class="flex items-center justify-between p-3 bg-slate-50 rounded-xl">
+                        <span class="text-xs text-slate-500 flex items-center gap-1">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Jam
+                        </span>
+                        <span id="currentTimeFooter" class="text-lg font-bold font-mono text-blue-600 tracking-wider">--:--:--</span>
+                    </div>
+                    
+                    <div id="statusFooterContainer" class="p-3 rounded-xl flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <div id="statusFooterDot" class="w-2.5 h-2.5 bg-gray-400 rounded-full"></div>
+                            <span id="statusFooterText" class="text-sm font-semibold">Loading...</span>
+                        </div>
+                        <span class="text-xs bg-white/50 px-2 py-1 rounded-full">06:30 - 15:00</span>
+                    </div>
+                    
+                    <div id="statusFooterMessage" class="text-xs text-slate-700 text-center bg-slate-100 p-3 rounded-xl font-medium">
+                        ⏳ Memuat...
+                    </div>
+                </div>
+                
+                <div class="mt-4 text-[0.65rem] text-slate-400 text-center">
+                    SMKN 12 Jakarta • Matematika Kelas 11
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ============================================
+        // ✅ CEK AUTHENTICATION
+        // ============================================
+        const user = Auth.getCurrentUser();
+        if (!user) {
+            window.location.href = 'login.html';
+        }
+
+        // ============================================
+        // ✅ TAMPILKAN FOTO PROFILE
+        // ============================================
+        function updateProfilePhoto() {
+            const profilePhoto = document.getElementById('profilePhoto');
+            const dropdownPhoto = document.getElementById('dropdownProfilePhoto');
+            
+            if (user.avatar) {
+                profilePhoto.src = user.avatar;
+                dropdownPhoto.src = user.avatar;
+            } else {
+                const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.nama)}&background=667eea&color=fff&size=128`;
+                profilePhoto.src = avatarUrl;
+                dropdownPhoto.src = avatarUrl;
+            }
+        }
+
+        // ============================================
+        // ✅ SET USER DATA
+        // ============================================
+        function setUserData() {
+            // Set nama di dropdown
+            document.getElementById('dropdownUserName').innerHTML = user.nama;
+            document.getElementById('dropdownUserEmail').innerHTML = user.email;
+            
+            // Update foto profile
+            updateProfilePhoto();
+            
+            // Set role badge di hero section
+            let emoji = user.role === 'guru' ? '👨‍🏫' : user.role === 'siswa' ? '🧑‍🎓' : '👩‍🎓';
+            let roleText = user.role === 'guru' ? 'Guru' : user.role === 'siswa' ? 'Siswa' : 'Siswi';
+            
+            document.getElementById('roleBadgeHero').innerHTML = `
+                <span class="inline-flex items-center gap-2">
+                    <span>${emoji}</span>
+                    <span>${roleText} Kelas 11</span>
+                </span>
+            `;
+        }
+
+        // ============================================
+        // ✅ LOAD PROGRESS
+        // ============================================
+        function loadProgress() {
+            const history = JSON.parse(localStorage.getItem('questHistory') || '[]');
+            const userHistory = history.filter(h => h.userId === user.id);
+            
+            // Progress per materi
+            const meanQuest = userHistory.find(h => h.materi === 'mean');
+            const medianQuest = userHistory.find(h => h.materi === 'median');
+            const modusQuest = userHistory.find(h => h.materi === 'modus');
+            
+            // Update progress text
+            document.getElementById('meanProgress').innerHTML = meanQuest ? 'Selesai' : 'Belum';
+            document.getElementById('medianProgress').innerHTML = medianQuest ? 'Selesai' : 'Belum';
+            document.getElementById('modusProgress').innerHTML = modusQuest ? 'Selesai' : 'Belum';
+            
+            // Update progress bars (100% jika selesai)
+            document.getElementById('meanProgressBar').style.width = meanQuest ? '100%' : '0%';
+            document.getElementById('medianProgressBar').style.width = medianQuest ? '100%' : '0%';
+            document.getElementById('modusProgressBar').style.width = modusQuest ? '100%' : '0%';
+        }
+
+        // ============================================
+        // ✅ TOGGLE FUNCTIONS
+        // ============================================
+        function toggleMobileMenu() {
+            document.getElementById('sidebarNav').classList.toggle('show');
+        }
+
+        function toggleProfileDropdown() {
+            const dropdown = document.getElementById('profileDropdown');
+            dropdown.classList.toggle('show');
+        }
+
+        function toggleClock() {
+            const panel = document.getElementById('clockPanel');
+            const icon = document.getElementById('clockIcon');
+            
+            panel.classList.toggle('hidden');
+            
+            if (!panel.classList.contains('hidden')) {
+                icon.innerHTML = '<path d="M6 18L18 6M6 6l12 12" stroke="currentColor" stroke-width="2" fill="none"/>';
+            } else {
+                icon.innerHTML = '<path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" stroke="currentColor" stroke-width="2" fill="none"/>';
+            }
+        }
+
+        // ============================================
+        // ✅ LOGOUT
+        // ============================================
+        function handleLogout() {
+            Swal.fire({
+                title: 'Yakin ingin logout?',
+                text: 'Anda akan keluar dari akun ini',
+                icon: 'question',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                cancelButtonColor: '#6b7280',
+                confirmButtonText: 'Ya, Logout',
+                cancelButtonText: 'Batal'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    Auth.logout();
+                }
+            });
+        }
+
+        // ============================================
+        // ✅ NOTIFICATION FUNCTIONS
+        // ============================================
+        function toggleNotification() {
+            const dropdown = document.getElementById('notifDropdown');
+            dropdown.classList.toggle('hidden');
+            if (!dropdown.classList.contains('hidden')) {
+                loadNotifications();
+            }
+        }
+
+        function loadNotifications() {
+            const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+            const userNotifications = notifications.filter(n => 
+                n.target === 'all' || n.target === user.role
+            ).sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal));
+            
+            const readNotif = JSON.parse(localStorage.getItem('readNotifications') || '[]');
+            const unreadCount = userNotifications.filter(n => !readNotif.includes(n.id)).length;
+            
+            const badge = document.getElementById('notifBadge');
+            if (unreadCount > 0) {
+                badge.classList.remove('hidden');
+                badge.textContent = unreadCount > 9 ? '9+' : unreadCount;
+            } else {
+                badge.classList.add('hidden');
+            }
+            
+            const dropdown = document.getElementById('notifDropdown');
+            if (userNotifications.length === 0) {
+                dropdown.innerHTML = '<div class="p-6 text-center text-gray-500">✨ Tidak ada notifikasi</div>';
+            } else {
+                dropdown.innerHTML = `
+                    <div class="p-4 border-b bg-gradient-to-r from-blue-50 to-indigo-50">
+                        <h3 class="font-bold text-gray-800">Notifikasi</h3>
+                    </div>
+                    <div class="max-h-96 overflow-y-auto">
+                        ${userNotifications.slice(0, 5).map(n => `
+                            <div class="p-4 hover:bg-gray-50 border-b cursor-pointer ${!readNotif.includes(n.id) ? 'bg-blue-50/50' : ''}" 
+                                 onclick="markAsRead(${n.id})">
+                                <p class="font-semibold text-sm ${!readNotif.includes(n.id) ? 'text-blue-800' : 'text-gray-800'}">${n.judul}</p>
+                                <p class="text-xs text-gray-600 mt-1">${n.pesan}</p>
+                                <p class="text-xs text-gray-400 mt-1">${new Date(n.tanggal).toLocaleTimeString('id-ID')}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        function markAsRead(id) {
+            const readNotif = JSON.parse(localStorage.getItem('readNotifications') || '[]');
+            if (!readNotif.includes(id)) {
+                readNotif.push(id);
+                localStorage.setItem('readNotifications', JSON.stringify(readNotif));
+                loadNotifications();
+            }
+        }
+
+        // ============================================
+        // ✅ CLOCK FUNCTIONS
+        // ============================================
+        function updateDateTime() {
+            const now = new Date();
+            
+            // Update footer clock
+            const footerDate = document.getElementById('currentDateFooter');
+            const footerTime = document.getElementById('currentTimeFooter');
+            
+            if (footerDate) {
+                footerDate.innerHTML = now.toLocaleDateString('id-ID', {
+                    weekday: 'long',
+                    year: 'numeric',
+                    month: 'long',
+                    day: 'numeric'
+                });
+            }
+            
+            if (footerTime) {
+                const hours = now.getHours().toString().padStart(2, '0');
+                const minutes = now.getMinutes().toString().padStart(2, '0');
+                const seconds = now.getSeconds().toString().padStart(2, '0');
+                footerTime.innerHTML = `${hours}:${minutes}:${seconds}`;
+            }
+            
+            // Status buka/tutup
+            const currentTotalMinutes = now.getHours() * 60 + now.getMinutes();
+            const openTotalMinutes = 6 * 60 + 30;
+            const closeTotalMinutes = 15 * 60 + 0;
+            
+            const isOpen = currentTotalMinutes >= openTotalMinutes && currentTotalMinutes <= closeTotalMinutes;
+            
+            const statusDot = document.getElementById('statusFooterDot');
+            const statusText = document.getElementById('statusFooterText');
+            const statusContainer = document.getElementById('statusFooterContainer');
+            const statusMessage = document.getElementById('statusFooterMessage');
+            
+            if (statusDot && statusText && statusContainer && statusMessage) {
+                if (isOpen) {
+                    statusDot.className = 'w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse';
+                    statusText.innerHTML = '🟢 BUKA';
+                    statusContainer.className = 'mb-3 p-3 rounded-xl flex items-center justify-between bg-green-50 border border-green-200';
+                    
+                    const remainingMinutes = closeTotalMinutes - currentTotalMinutes;
+                    const remainingHours = Math.floor(remainingMinutes / 60);
+                    const remainingMins = remainingMinutes % 60;
+                    
+                    if (remainingHours > 0) {
+                        statusMessage.innerHTML = `⏳ Tutup dalam ${remainingHours} jam ${remainingMins} menit`;
+                    } else {
+                        statusMessage.innerHTML = `⏳ Tutup dalam ${remainingMins} menit`;
+                    }
+                    
+                } else {
+                    statusDot.className = 'w-2.5 h-2.5 bg-red-500 rounded-full';
+                    statusText.innerHTML = '🔴 TUTUP';
+                    statusContainer.className = 'mb-3 p-3 rounded-xl flex items-center justify-between bg-red-50 border border-red-200';
+                    
+                    let nextOpenMinutes;
+                    if (currentTotalMinutes > closeTotalMinutes) {
+                        nextOpenMinutes = (24 * 60 - currentTotalMinutes) + openTotalMinutes;
+                    } else {
+                        nextOpenMinutes = openTotalMinutes - currentTotalMinutes;
+                    }
+                    
+                    const nextHours = Math.floor(nextOpenMinutes / 60);
+                    const nextMins = nextOpenMinutes % 60;
+                    
+                    if (nextHours > 0) {
+                        statusMessage.innerHTML = `⏰ Buka kembali dalam ${nextHours} jam ${nextMins} menit`;
+                    } else {
+                        statusMessage.innerHTML = `⏰ Buka kembali dalam ${nextMins} menit`;
+                    }
+                }
+            }
+        }
+
+        // ============================================
+        // ✅ CLOSE DROPDOWN WHEN CLICKING OUTSIDE
+        // ============================================
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.profile-container')) {
+                document.getElementById('profileDropdown')?.classList.remove('show');
+            }
+        });
+
+        // ============================================
+        // ✅ INITIALIZE EVERYTHING
+        // ============================================
+        document.addEventListener('DOMContentLoaded', function() {
+            setUserData();
+            loadProgress();
+            updateDateTime();
+            setInterval(updateDateTime, 1000);
+            setInterval(loadProgress, 5000);
+            
+            // Panel dalam keadaan tertutup saat pertama kali
+            const panel = document.getElementById('clockPanel');
+            if (panel) panel.classList.add('hidden');
+        });
+    </script>
+</body>
+</html>

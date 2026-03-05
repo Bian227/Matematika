@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MathEdu - SMKN 12 Jakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Navbar dengan efek glassmorphism */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Hero Section dengan background gambar */
+        .hero-section {
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.85), rgba(42, 82, 152, 0.85)), url('background12.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Floating animation */
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Pulse animation */
+        .pulse {
+            animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+        
+        /* Feature Card */
+        .feature-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 40px -15px rgba(37, 99, 235, 0.3);
+            border-color: #3b82f6;
+        }
+        
+        /* Materi Card */
+        .materi-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .materi-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 40px 50px -15px rgba(59, 130, 246, 0.4);
+        }
+        
+        .materi-header {
+            padding: 2rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .materi-header::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.2) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        .materi-card:hover .materi-header::after {
+            opacity: 1;
+        }
+        
+        /* Penjelasan Card */
+        .penjelasan-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+        
+        .penjelasan-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+        
+        /* Rumus Box */
+        .rumus-box {
+            background: linear-gradient(145deg, #f3f4f6, #ffffff);
+            padding: 1.5rem;
+            border-radius: 16px;
+            font-family: monospace;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            border-left: 4px solid #3b82f6;
+        }
+        
+        /* Testimonial Card */
+        .testimonial-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(79, 70, 229, 0.2);
+            border-color: #6366f1;
+        }
+        
+        /* Contact Card */
+        .contact-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+            height: 100%;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 35px -12px rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .contact-card:hover .contact-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+        
+        /* Map Container */
+        .map-container {
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            height: 100%;
+            min-height: 450px;
+        }
+        
+        .map-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 30px 50px -15px rgba(37, 99, 235, 0.3);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        
+        /* Status Badge */
+        .status-badge {
+            padding: 0.5rem 1.5rem;
+            border-radius: 9999px;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-block;
+            animation: pulse 2s infinite;
+        }
+        
+        .status-open {
+            background-color: #dcfce7;
+            color: #166534;
+            border: 2px solid #86efac;
+        }
+        
+        .status-closed {
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 2px solid #fca5a5;
+        }
+        
+        /* Wave divider */
+        .wave-divider {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 80px;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,154.7C960,171,1056,181,1152,170.7C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>');
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+        
+        /* Glow text */
+        .glow {
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.3);
+        }
+        
+        /* Counter */
+        .counter {
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Badge NEW */
+        .badge-new {
+            background: linear-gradient(135deg, #ef4444, #f97316);
+            box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3);
+        }
+        
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+
+        /* Math Formula */
+        .math-formula {
+            background: linear-gradient(145deg, #f8fafc, #f1f5f9);
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            font-family: 'Courier New', monospace;
+            font-size: 1.3rem;
+            display: inline-block;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .math-fraction {
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+        }
+        
+        .math-fraction span {
+            display: block;
+        }
+        
+        .math-fraction .top {
+            border-bottom: 2px solid currentColor;
+            padding: 0 0.2rem;
+        }
+        
+        .math-sub {
+            font-size: 0.8rem;
+            vertical-align: sub;
+        }
+
+        /* Rating Stars */
+        .rating-stars {
+            color: #fbbf24;
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navbar dengan Logo SMKN 12 Jakarta -->
+    <nav class="navbar fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo dengan SMKN 12 Jakarta -->
+                <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-3">
+                        <img src="SMKN 12 JAKARTA.png" alt="SMKN 12 Jakarta" class="h-12 w-auto">
+                        <div class="h-8 w-px bg-gray-300"></div>
+                        <div>
+                            <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                                MathEdu
+                            </h1>
+                            <p class="text-xs text-gray-500">Pembelajaran Interaktif</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-gray-700 hover:text-blue-600 font-medium transition relative group">
+                        Beranda
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#materi" class="text-gray-700 hover:text-blue-600 font-medium transition relative group">
+                        Materi
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#penjelasan" class="text-gray-700 hover:text-blue-600 font-medium transition relative group">
+                        Penjelasan
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#fitur" class="text-gray-700 hover:text-blue-600 font-medium transition relative group">
+                        Fitur
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#testimoni" class="text-gray-700 hover:text-blue-600 font-medium transition relative group">
+                        Testimoni
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                    <a href="#kontak" class="text-gray-700 hover:text-blue-600 font-medium transition relative group">
+                        Kontak
+                        <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 group-hover:w-full transition-all duration-300"></span>
+                    </a>
+                </div>
+                
+                <!-- Auth Buttons -->
+                <div class="flex items-center space-x-3">
+                    <a href="login.html" class="px-5 py-2.5 border-2 border-blue-600 text-blue-600 rounded-xl font-semibold hover:bg-blue-50 transition-all duration-300 hover:shadow-lg">
+                        Login
+                    </a>
+                    <a href="register.html" class="px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold hover:shadow-xl transition-all duration-300 hover:shadow-blue-200">
+                        Register
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section dengan Background Gambar -->
+    <section id="home" class="hero-section text-white pt-32 pb-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <!-- Left Content -->
+                <div class="animate-slide-up">
+                    <div class="inline-block bg-white/10 backdrop-blur-md px-5 py-2 rounded-full mb-6 border border-white/20">
+                        <span class="text-sm font-semibold flex items-center">
+                            <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse mr-2"></span>
+                            🎓 SMKN 12 Jakarta - Matematika Kelas 11
+                        </span>
+                    </div>
+                    
+                    <h1 class="text-5xl lg:text-6xl font-extrabold mb-6 leading-tight">
+                        Belajar <span class="text-yellow-300">Statistika</span><br>Jadi Lebih Menyenangkan
+                    </h1>
+                    
+                    <p class="text-xl text-blue-100 mb-8 leading-relaxed max-w-lg">
+                        Platform pembelajaran interaktif untuk Mean, Median, dan Modus. Dilengkapi quest, timer, dan sistem ranking real-time.
+                    </p>
+                    
+                    <div class="flex flex-wrap gap-4">
+                        <a href="register.html" class="group bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 flex items-center shadow-xl">
+                            <span>Mulai Belajar</span>
+                            <svg class="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </a>
+                        <a href="#materi" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white hover:text-blue-600 transition-all duration-300 transform hover:-translate-y-1 hover:scale-105">
+                            Lihat Materi
+                        </a>
+                        <!-- TOMBOL LINK KE WEBSITE QUIZ (SUDAH DIPERBAIKI) -->
+                        <a href="http://localhost/school-quiz" class="bg-yellow-400 text-blue-900 px-8 py-4 rounded-xl font-bold text-lg hover:bg-yellow-300 transition-all duration-300 transform hover:-translate-y-1 hover:scale-105 flex items-center shadow-xl">
+                            <i class="fas fa-puzzle-piece mr-2"></i>
+                            Quiz Interaktif
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <!-- Stats -->
+                    <div class="grid grid-cols-3 gap-6 mt-12 pt-8 border-t border-white/20">
+                        <div>
+                            <div class="text-3xl font-bold counter text-yellow-300">30+</div>
+                            <div class="text-sm text-blue-200">Soal Latihan</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold counter text-yellow-300">3</div>
+                            <div class="text-sm text-blue-200">Materi Pokok</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold counter text-yellow-300">20s</div>
+                            <div class="text-sm text-blue-200">Timer per Soal</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Right Content - Hero Image -->
+                <div class="relative hidden lg:block">
+                    <div class="absolute inset-0 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full blur-3xl opacity-20"></div>
+                    <div class="relative bg-white/10 backdrop-blur-xl rounded-3xl p-8 border border-white/30 floating">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-white/15 rounded-2xl p-5 text-center hover:bg-white/20 transition-colors">
+                                <span class="text-5xl block mb-3">📈</span>
+                                <span class="text-lg font-semibold">Mean</span>
+                                <p class="text-xs text-blue-200 mt-1">Rata-rata</p>
+                            </div>
+                            <div class="bg-white/15 rounded-2xl p-5 text-center hover:bg-white/20 transition-colors">
+                                <span class="text-5xl block mb-3">📉</span>
+                                <span class="text-lg font-semibold">Median</span>
+                                <p class="text-xs text-blue-200 mt-1">Nilai Tengah</p>
+                            </div>
+                            <div class="bg-white/15 rounded-2xl p-5 text-center hover:bg-white/20 transition-colors">
+                                <span class="text-5xl block mb-3">🔢</span>
+                                <span class="text-lg font-semibold">Modus</span>
+                                <p class="text-xs text-blue-200 mt-1">Sering Muncul</p>
+                            </div>
+                            <div class="bg-gradient-to-r from-yellow-400 to-orange-500 rounded-2xl p-5 text-center hover:opacity-90 transition-opacity">
+                                <span class="text-5xl block mb-3">🏆</span>
+                                <span class="text-lg font-bold">Ranking</span>
+                                <p class="text-xs text-white/90 mt-1">Live Score</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Info SMKN 12 -->
+                        <div class="mt-6 flex items-center justify-between bg-white/5 rounded-xl p-4 border border-white/10">
+                            <div class="flex items-center">
+                                <img src="SMKN 12 JAKARTA.png" class="w-8 h-8 mr-3 object-contain">
+                                <span class="text-sm">SMKN 12 Jakarta</span>
+                            </div>
+                            <span class="text-xs bg-white/20 px-3 py-1 rounded-full">Kelas 11</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Wave Divider -->
+        <div class="wave-divider"></div>
+    </section>
+
+    <!-- Materi Section -->
+    <section id="materi" class="py-24 bg-gray-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="bg-blue-100 text-blue-600 px-6 py-2 rounded-full text-sm font-semibold inline-block mb-4 animate-pulse">
+                    📚 MATERI PEMBELAJARAN
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+                    Pelajari <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">3 Materi Utama</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Kuasai konsep dasar statistika dengan penjelasan yang mudah dipahami
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Mean Card -->
+                <div class="materi-card group">
+                    <div class="materi-header bg-gradient-to-br from-blue-500 to-blue-600">
+                        <span class="text-6xl block mb-4 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">📈</span>
+                        <h3 class="text-3xl font-bold mb-2">Mean</h3>
+                        <p class="text-blue-100">Rata-rata</p>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Nilai rata-rata dari sekumpulan data. Jumlah semua data dibagi banyaknya data.
+                        </p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                                <span class="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mr-3 text-blue-600">Σ</span>
+                                Rumus: Σx / n
+                            </div>
+                            <div class="flex items-center text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                                <span class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3 text-green-600">✓</span>
+                                10 soal pilihan ganda
+                            </div>
+                        </div>
+                        <a href="mean-quest.html" class="inline-flex items-center text-blue-600 font-semibold group-hover:underline text-lg">
+                            Pelajari Selengkapnya
+                            <svg class="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                        <!-- TOMBOL QUIZ DI CARD MEAN (SUDAH DIPERBAIKI) -->
+                      
+                    </div>
+                </div>
+                
+                <!-- Median Card -->
+                <div class="materi-card group">
+                    <div class="materi-header bg-gradient-to-br from-green-500 to-green-600">
+                        <span class="text-6xl block mb-4 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">📉</span>
+                        <h3 class="text-3xl font-bold mb-2">Median</h3>
+                        <p class="text-green-100">Nilai Tengah</p>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Nilai tengah setelah data diurutkan. Untuk data ganjil dan genap berbeda rumusnya.
+                        </p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                                <span class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3 text-green-600">📊</span>
+                                Data ganjil & genap
+                            </div>
+                            <div class="flex items-center text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                                <span class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3 text-green-600">✓</span>
+                                10 soal pilihan ganda
+                            </div>
+                        </div>
+                        <a href="median-quest.html" class="inline-flex items-center text-green-600 font-semibold group-hover:underline text-lg">
+                            Pelajari Selengkapnya
+                            <svg class="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                        <!-- TOMBOL QUIZ DI CARD MEDIAN (SUDAH DIPERBAIKI) -->
+                     
+                    </div>
+                </div>
+                
+                <!-- Modus Card -->
+                <div class="materi-card group">
+                    <div class="materi-header bg-gradient-to-br from-purple-500 to-purple-600">
+                        <span class="text-6xl block mb-4 transform group-hover:scale-110 group-hover:rotate-3 transition-all duration-300">🔢</span>
+                        <h3 class="text-3xl font-bold mb-2">Modus</h3>
+                        <p class="text-purple-100">Sering Muncul</p>
+                    </div>
+                    <div class="p-8">
+                        <p class="text-gray-600 mb-6 leading-relaxed">
+                            Nilai yang paling sering muncul. Bisa lebih dari satu modus atau tidak ada.
+                        </p>
+                        <div class="space-y-3 mb-6">
+                            <div class="flex items-center text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                                <span class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-3 text-purple-600">📊</span>
+                                Bisa lebih dari satu
+                            </div>
+                            <div class="flex items-center text-sm text-gray-600 bg-gray-50 p-3 rounded-lg">
+                                <span class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center mr-3 text-purple-600">✓</span>
+                                10 soal pilihan ganda
+                            </div>
+                        </div>
+                        <a href="modus-quest.html" class="inline-flex items-center text-purple-600 font-semibold group-hover:underline text-lg">
+                            Pelajari Selengkapnya
+                            <svg class="w-5 h-5 ml-2 group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                            </svg>
+                        </a>
+                        <!-- TOMBOL QUIZ DI CARD MODUS (SUDAH DIPERBAIKI) -->
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Penjelasan Lengkap Mean, Median, Modus -->
+    <section id="penjelasan" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="bg-indigo-100 text-indigo-600 px-6 py-2 rounded-full text-sm font-semibold inline-block mb-4 animate-pulse">
+                    📖 PENJELASAN LENGKAP
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+                    Memahami <span class="bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">Mean, Median & Modus</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+                    Pelajari secara mendalam tentang ukuran pemusatan data dalam statistika untuk kelas 11
+                </p>
+            </div>
+
+            <!-- Mean Section -->
+            <div class="mb-20">
+                <div class="flex flex-col lg:flex-row gap-12 items-center">
+                    <div class="lg:w-1/2">
+                        <div class="bg-gradient-to-br from-blue-50 to-indigo-50 p-8 rounded-3xl border border-blue-200 shadow-xl">
+                            <div class="flex items-center mb-6">
+                                <div class="bg-gradient-to-br from-blue-500 to-blue-600 w-16 h-16 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                                    <span class="text-3xl text-white">📈</span>
+                                </div>
+                                <h3 class="text-3xl font-bold text-blue-600">Mean (Rata-rata)</h3>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <h4 class="text-xl font-semibold text-gray-800 mb-3">📖 Apa itu Mean?</h4>
+                                    <p class="text-gray-700 leading-relaxed">
+                                        Mean atau rata-rata adalah nilai yang diperoleh dari jumlah seluruh data dibagi dengan banyaknya data. 
+                                        Mean merupakan ukuran pemusatan data yang paling umum digunakan dalam statistika.
+                                    </p>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-xl font-semibold text-gray-800 mb-3">📐 Rumus Mean</h4>
+                                    <div class="rumus-box text-center mb-4">
+                                        <span class="text-2xl font-bold">x̄ = <span class="math-fraction"><span class="top">Σx</span><span>n</span></span></span>
+                                    </div>
+                                    <div class="mt-4 p-4 bg-gray-50 rounded-xl text-sm text-gray-600">
+                                        <p><span class="font-bold">Keterangan:</span> x̄ = mean | Σx = jumlah data | n = banyak data</p>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-xl font-semibold text-gray-800 mb-3">✏️ Contoh Soal</h4>
+                                    <div class="bg-white p-4 rounded-xl border border-blue-200">
+                                        <p class="font-medium text-gray-800">Nilai Andi: 85, 90, 78, 92, 88</p>
+                                        <p class="text-sm text-gray-600 mt-2">Mean = (85+90+78+92+88)/5 = 433/5 = <span class="font-bold text-blue-600">86.6</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="lg:w-1/2">
+                        <div class="bg-gradient-to-br from-green-50 to-emerald-50 p-8 rounded-3xl border border-green-200 shadow-xl">
+                            <div class="flex items-center mb-6">
+                                <div class="bg-gradient-to-br from-green-500 to-green-600 w-16 h-16 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                                    <span class="text-3xl text-white">📉</span>
+                                </div>
+                                <h3 class="text-3xl font-bold text-green-600">Median (Nilai Tengah)</h3>
+                            </div>
+                            
+                            <div class="space-y-6">
+                                <div>
+                                    <h4 class="text-xl font-semibold text-gray-800 mb-3">📖 Apa itu Median?</h4>
+                                    <p class="text-gray-700 leading-relaxed">
+                                        Median adalah nilai tengah dari sekumpulan data yang telah diurutkan dari nilai terkecil hingga terbesar.
+                                    </p>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-xl font-semibold text-gray-800 mb-3">📐 Rumus Median</h4>
+                                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                        <div class="bg-white p-4 rounded-xl border-2 border-green-200">
+                                            <h5 class="font-bold text-green-600 mb-2 text-center">Data Ganjil</h5>
+                                            <div class="rumus-box text-center">
+                                                <span class="text-xl font-bold">Me = X<sub class="math-sub">(n+1)/2</sub></span>
+                                            </div>
+                                            <p class="text-xs text-gray-600 mt-2 text-center">Contoh n=9 → data ke-5</p>
+                                        </div>
+                                        <div class="bg-white p-4 rounded-xl border-2 border-green-200">
+                                            <h5 class="font-bold text-green-600 mb-2 text-center">Data Genap</h5>
+                                            <div class="rumus-box text-center">
+                                                <span class="text-xl font-bold">Me = <span class="math-fraction"><span class="top">X<sub>n/2</sub> + X<sub>(n/2)+1</sub></span><span>2</span></span></span>
+                                            </div>
+                                            <p class="text-xs text-gray-600 mt-2 text-center">Contoh n=10 → (data ke-5 + data ke-6)/2</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-xl font-semibold text-gray-800 mb-3">✏️ Contoh Soal</h4>
+                                    <div class="bg-white p-4 rounded-xl border border-green-200">
+                                        <p class="font-medium text-gray-800">Data: 5,6,6,7,7,8,8,9,10</p>
+                                        <p class="text-sm text-gray-600 mt-2">Median = data ke-5 = <span class="font-bold text-green-600">7</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modus Section -->
+            <div class="mt-12">
+                <div class="flex justify-center">
+                    <div class="lg:w-2/3">
+                        <div class="bg-gradient-to-br from-purple-50 to-pink-50 p-8 rounded-3xl border border-purple-200 shadow-xl">
+                            <div class="flex items-center mb-6">
+                                <div class="bg-gradient-to-br from-purple-500 to-purple-600 w-16 h-16 rounded-2xl flex items-center justify-center mr-4 shadow-lg">
+                                    <span class="text-3xl text-white">🔢</span>
+                                </div>
+                                <h3 class="text-3xl font-bold text-purple-600">Modus</h3>
+                            </div>
+                            
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <div class="space-y-6">
+                                    <div>
+                                        <h4 class="text-xl font-semibold text-gray-800 mb-3">📖 Apa itu Modus?</h4>
+                                        <p class="text-gray-700 leading-relaxed">
+                                            Modus adalah nilai yang paling sering muncul dalam sekumpulan data.
+                                        </p>
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 class="text-xl font-semibold text-gray-800 mb-3">📐 Rumus Modus</h4>
+                                        <div class="rumus-box text-center">
+                                            <span class="text-xl font-bold">Mo = nilai dengan frekuensi tertinggi</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="space-y-6">
+                                    <div>
+                                        <h4 class="text-xl font-semibold text-gray-800 mb-3">📊 Tabel Frekuensi</h4>
+                                        <div class="bg-white rounded-xl overflow-hidden border border-purple-200">
+                                            <table class="w-full">
+                                                <thead class="bg-purple-100">
+                                                    <tr><th class="p-3 text-left">Nilai</th><th class="p-3 text-left">Frekuensi</th></tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr class="border-b"><td class="p-3">4</td><td class="p-3">1</td></tr>
+                                                    <tr class="border-b"><td class="p-3">5</td><td class="p-3">1</td></tr>
+                                                    <tr class="border-b bg-yellow-50"><td class="p-3 font-bold">7</td><td class="p-3 font-bold text-purple-600">3 ← Tertinggi</td></tr>
+                                                    <tr class="border-b"><td class="p-3">8</td><td class="p-3">1</td></tr>
+                                                    <tr><td class="p-3">9</td><td class="p-3">1</td></tr>
+                                                </tbody>
+                                            </table>
+                                        </div>
+                                    </div>
+                                    
+                                    <div>
+                                        <h4 class="text-xl font-semibold text-gray-800 mb-3">✏️ Contoh Soal</h4>
+                                        <div class="bg-white p-4 rounded-xl border border-purple-200">
+                                            <p class="font-medium text-gray-800">Data: 4,5,6,6,7,7,7,8,9</p>
+                                            <p class="text-sm text-gray-600 mt-2">Modus = <span class="font-bold text-purple-600">7</span> (muncul 3 kali)</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fitur Section -->
+    <section id="fitur" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="bg-yellow-100 text-yellow-600 px-6 py-2 rounded-full text-sm font-semibold inline-block mb-4 animate-pulse">
+                    ✨ FITUR UNGGULAN
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+                    Kenapa Harus <span class="bg-gradient-to-r from-yellow-500 to-orange-500 bg-clip-text text-transparent">MathEdu?</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Platform pembelajaran yang dirancang khusus untuk membantu kamu memahami statistika
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="feature-card">
+                    <div class="bg-gradient-to-br from-blue-100 to-blue-200 w-20 h-20 rounded-2xl flex items-center justify-center mb-5 shadow-lg">
+                        <span class="text-3xl">🎯</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Quest Interaktif</h3>
+                    <p class="text-gray-600 text-sm">10 soal per materi tanpa batas waktu</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="bg-gradient-to-br from-green-100 to-green-200 w-20 h-20 rounded-2xl flex items-center justify-center mb-5 shadow-lg">
+                        <span class="text-3xl">📊</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Quest Custom</h3>
+                    <p class="text-gray-600 text-sm">Soal tambahan dari guru</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="bg-gradient-to-br from-purple-100 to-purple-200 w-20 h-20 rounded-2xl flex items-center justify-center mb-5 shadow-lg">
+                        <span class="text-3xl">💬</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Grup Diskusi</h3>
+                    <p class="text-gray-600 text-sm">Chat & voice note</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="bg-gradient-to-br from-yellow-100 to-yellow-200 w-20 h-20 rounded-2xl flex items-center justify-center mb-5 shadow-lg">
+                        <span class="text-3xl">🏆</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-800 mb-3">Ranking & History</h3>
+                    <p class="text-gray-600 text-sm">Lihat perkembangan</p>
+                </div>
+            </div>
+            
+            <!-- CARD KHUSUS UNTUK QUIZ (SUDAH DIPERBAIKI) -->
+            <div class="mt-12 text-center">
+                <a href="http://localhost/school-quiz" class="inline-block bg-gradient-to-r from-orange-500 to-pink-500 text-white px-12 py-6 rounded-2xl font-bold text-2xl hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-2 hover:scale-105">
+                    <i class="fas fa-puzzle-piece mr-3"></i>
+                    Coba Quiz Interaktif SMKN 12 Jakarta
+                    <i class="fas fa-arrow-right ml-3"></i>
+                </a>
+                <p class="text-gray-600 mt-4">Uji pemahamanmu dengan quiz seru dan menantang!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quest Custom Preview -->
+    <section class="py-24 bg-gradient-to-br from-yellow-50 to-orange-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl shadow-2xl p-8 lg:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-96 h-96 bg-yellow-200 rounded-full blur-3xl opacity-20"></div>
+                <div class="absolute bottom-0 left-0 w-96 h-96 bg-orange-200 rounded-full blur-3xl opacity-20"></div>
+                
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <span class="badge-new text-white px-6 py-2 rounded-full text-sm font-semibold inline-block mb-4">
+                            ✨ FITUR BARU
+                        </span>
+                        <h3 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-6">
+                            Quest Custom dari Guru
+                        </h3>
+                        <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                            Guru dapat menambahkan soal custom untuk siswa. Nilai akan masuk ke Nilai Custom dan bisa dilihat oleh guru & siswa.
+                        </p>
+                        <ul class="space-y-4 mb-8">
+                            <li class="flex items-center text-gray-700">
+                                <span class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3 text-green-600 text-lg">✓</span>
+                                Guru tambah soal → Muncul di Quest siswa
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <span class="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mr-3 text-green-600 text-lg">✓</span>
+                                Siswa kerjakan → Tersimpan di History
+                            </li>
+                        </ul>
+                        <a href="register.html" class="inline-flex items-center bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-8 py-4 rounded-xl font-bold text-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 hover:scale-105">
+                            Coba Sekarang
+                            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                            </svg>
+                        </a>
+                    </div>
+                    
+                    <div class="relative">
+                        <div class="bg-white rounded-2xl shadow-2xl p-6 border border-gray-200">
+                            <div class="flex items-center justify-between mb-4">
+                                <div class="flex items-center">
+                                    <div class="bg-gradient-to-r from-yellow-500 to-orange-500 w-14 h-14 rounded-xl flex items-center justify-center mr-3 shadow-lg">
+                                        <span class="text-2xl text-white">📊</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-bold text-gray-800">Nilai Quest Custom</p>
+                                        <p class="text-xs text-gray-500">Mean • Median • Modus</p>
+                                    </div>
+                                </div>
+                                <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-bold">👤 Siswa</span>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <span class="text-sm font-medium">Quest Custom Mean</span>
+                                    <span class="text-2xl font-bold text-blue-600">85</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <span class="text-sm font-medium">Quest Custom Median</span>
+                                    <span class="text-2xl font-bold text-green-600">90</span>
+                                </div>
+                                <div class="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
+                                    <span class="text-sm font-medium">Quest Custom Modus</span>
+                                    <span class="text-2xl font-bold text-purple-600">78</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mt-4 pt-4 border-t border-gray-200">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-gray-600 font-medium">Rata-rata:</span>
+                                    <span class="font-bold text-gray-800 text-2xl">84.3</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="absolute -top-4 -right-4 bg-gradient-to-r from-yellow-400 to-orange-500 text-white px-4 py-2 rounded-full text-sm font-bold shadow-lg">
+                            ✨ NEW
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimoni -->
+    <section id="testimoni" class="py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="bg-purple-100 text-purple-600 px-6 py-2 rounded-full text-sm font-semibold inline-block mb-4 animate-pulse">
+                    💬 TESTIMONI
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+                    Apa Kata <span class="bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent">Mereka?</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    Ribuan siswa dan guru telah menggunakan MathEdu
+                </p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-r from-blue-500 to-blue-600 flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                            A
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Adly</h4>
+                            <p class="text-sm text-gray-500">Siswa Kelas 11</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <span class="text-yellow-400 text-xl">★★★★★</span>
+                    </div>
+                    <p class="text-gray-600 italic">"Belajar jadi lebih seru dengan quest dan timer!"</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                            M
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Marturo</h4>
+                            <p class="text-sm text-gray-500">Siswi Kelas 11</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <span class="text-yellow-400 text-xl">★★★★★</span>
+                    </div>
+                    <p class="text-gray-600 italic">"Fitur quest custom sangat membantu latihan soal."</p>
+                </div>
+                
+                <div class="testimonial-card">
+                    <div class="flex items-center mb-6">
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-r from-purple-500 to-purple-600 flex items-center justify-center text-white text-2xl font-bold shadow-lg">
+                            B
+                        </div>
+                        <div class="ml-4">
+                            <h4 class="font-bold text-gray-800">Budi</h4>
+                            <p class="text-sm text-gray-500">Guru Matematika</p>
+                        </div>
+                    </div>
+                    <div class="flex mb-4">
+                        <span class="text-yellow-400 text-xl">★★★★★</span>
+                    </div>
+                    <p class="text-gray-600 italic">"Dashboard guru sangat membantu memantau siswa."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAK SECTION (SEMUA DALAM SATU CARD) -->
+    <section id="kontak" class="py-24 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <span class="bg-blue-100 text-blue-600 px-6 py-2 rounded-full text-sm font-semibold inline-block mb-4 animate-pulse">
+                    📞 KONTAK & LOKASI
+                </span>
+                <h2 class="text-4xl lg:text-5xl font-bold text-gray-800 mb-4">
+                    Kunjungi <span class="bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">Sekolah Kami</span>
+                </h2>
+                <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+                    SMK Negeri 12 Jakarta - Pusat Keunggulan sejak 1980
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Kiri: Info Kontak (SEMUA DALAM 1 CARD) -->
+                <div class="contact-card p-8">
+                    <div class="flex flex-col h-full">
+                        <!-- Status Buka/Tutup -->
+                        <div class="flex items-center justify-between mb-6 pb-6 border-b border-gray-200">
+                            <div class="flex items-center">
+                                <div class="contact-icon bg-gradient-to-br from-green-500 to-green-600 text-white mr-4">
+                                    🕒
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-semibold text-gray-800">Status Sekolah</h3>
+                                    <p id="currentDateTime" class="text-sm text-gray-500 mt-1"></p>
+                                </div>
+                            </div>
+                            <span id="statusBadge" class="status-badge"></span>
+                        </div>
+                        
+                        <!-- Alamat -->
+                        <div class="flex items-start mb-6 pb-6 border-b border-gray-200">
+                            <div class="contact-icon bg-gradient-to-br from-blue-500 to-blue-600 text-white mr-4 flex-shrink-0">
+                                📍
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-semibold text-gray-800 mb-2">Alamat</h3>
+                                <p class="text-gray-600 leading-relaxed">
+                                    Jl. Kb. Bawang XV B No.15 B, RT.19/RW.7, Kb. Bawang,<br>
+                                    Kec. Tj. Priok, Jakarta Utara 14320
+                                </p>
+                                <p class="text-sm text-gray-500 mt-2">Kebon Bawang, Tanjung Priok</p>
+                            </div>
+                        </div>
+                        
+                        <!-- Jam Operasional -->
+                        <div class="flex items-start mb-6 pb-6 border-b border-gray-200">
+                            <div class="contact-icon bg-gradient-to-br from-green-500 to-green-600 text-white mr-4 flex-shrink-0">
+                                ⏰
+                            </div>
+                            <div class="w-full">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">Jam Operasional</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-600">Senin - Jumat</span>
+                                        <span class="font-semibold text-gray-800 bg-blue-50 px-4 py-2 rounded-full">06:30 - 15:00</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-600">Sabtu & Minggu</span>
+                                        <span class="font-semibold text-red-600 bg-red-50 px-4 py-2 rounded-full">Libur</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Kontak -->
+                        <div class="flex items-start">
+                            <div class="contact-icon bg-gradient-to-br from-purple-500 to-purple-600 text-white mr-4 flex-shrink-0">
+                                📞
+                            </div>
+                            <div class="w-full">
+                                <h3 class="text-lg font-semibold text-gray-800 mb-3">Kontak</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-600">Telepon</span>
+                                        <a href="tel:+622143913815" class="font-semibold text-gray-800 hover:text-blue-600 transition-colors">(021) 43913815</a>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-600">Email</span>
+                                        <a href="mailto:info@smkn12jakarta.sch.id" class="font-semibold text-gray-800 hover:text-blue-600 transition-colors">info@smkn12jakarta.sch.id</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kanan: Google Maps -->
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3967.045678!2d106.876543!3d-6.123456!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMDcnMjQuNSJTIDEwNsKwNTInMzUuNSJF!5e0!3m2!1sid!2sid!4v1234567890"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="py-24 bg-gradient-to-r from-blue-600 to-indigo-700 relative overflow-hidden">
+        <div class="absolute inset-0 bg-black opacity-10"></div>
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-white rounded-full opacity-10 blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-white rounded-full opacity-10 blur-3xl"></div>
+        
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center relative z-10">
+            <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">
+                Siap Belajar Statistika?
+            </h2>
+            <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">
+                Daftar sekarang dan dapatkan akses ke semua materi, quest, dan fitur diskusi!
+            </p>
+            <div class="flex flex-wrap gap-4 justify-center">
+                <a href="register.html" class="bg-white text-blue-600 px-8 py-4 rounded-xl font-bold text-lg hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 hover:scale-105">
+                    Daftar Gratis
+                </a>
+                <a href="login.html" class="bg-transparent border-2 border-white text-white px-8 py-4 rounded-xl font-bold text-lg hover:bg-white hover:text-blue-600 transition-all duration-300 transform hover:-translate-y-1 hover:scale-105">
+                    Login
+                </a>
+                <!-- TOMBOL QUIZ DI CTA SECTION (SUDAH DIPERBAIKI) -->
+                <a href="http://localhost/school-quiz" class="bg-yellow-400 text-blue-900 px-8 py-4 rounded-xl font-bold text-lg hover:bg-yellow-300 transition-all duration-300 transform hover:-translate-y-1 hover:scale-105">
+                    <i class="fas fa-puzzle-piece mr-2"></i>
+                    Quiz Interaktif
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-4">
+                        <img src="SMKN 12 JAKARTA.png" class="h-12 w-auto">
+                        <span class="text-xl font-bold bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">MathEdu</span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Platform pembelajaran interaktif untuk siswa SMKN 12 Jakarta.</p>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Materi</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="hover:text-white transition-colors cursor-pointer">Mean (Rata-rata)</li>
+                        <li class="hover:text-white transition-colors cursor-pointer">Median (Nilai Tengah)</li>
+                        <li class="hover:text-white transition-colors cursor-pointer">Modus</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Fitur</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="hover:text-white transition-colors cursor-pointer">Quest Interaktif</li>
+                        <li class="hover:text-white transition-colors cursor-pointer">Quest Custom</li>
+                        <li class="hover:text-white transition-colors cursor-pointer">Grup Diskusi</li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-bold text-lg mb-4">Kontak</h4>
+                    <ul class="space-y-2 text-gray-400 text-sm">
+                        <li class="flex items-center"><span class="mr-2">📍</span> Jl. Kb. Bawang XV B No.15 B</li>
+                        <li class="flex items-center"><span class="mr-2">📞</span> (021) 43913815</li>
+                        <li class="flex items-center"><span class="mr-2">📧</span> info@smkn12jakarta.sch.id</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-400 text-sm">
+                <p>&copy; 2026 MathEdu - SMKN 12 Jakarta. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Counter animation
+        function animateCounter(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                element.innerHTML = Math.floor(progress * (end - start) + start);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counters = entry.target.querySelectorAll('.counter');
+                    counters.forEach(counter => {
+                        const value = parseInt(counter.innerHTML);
+                        animateCounter(counter, 0, value, 2000);
+                    });
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.hero-section').forEach(el => observer.observe(el));
+
+        // Update status buka/tutup real-time
+        function updateStatus() {
+            const now = new Date();
+            const hari = now.getDay();
+            const jam = now.getHours();
+            const menit = now.getMinutes();
+            
+            const badge = document.getElementById('statusBadge');
+            const dateTimeElement = document.getElementById('currentDateTime');
+            
+            // Format tanggal dan jam
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            dateTimeElement.innerHTML = now.toLocaleDateString('id-ID', options);
+            
+            // Cek status buka/tutup
+            if (hari >= 1 && hari <= 5) {
+                const totalMenit = jam * 60 + menit;
+                const bukaMenit = 6 * 60 + 30;
+                const tutupMenit = 15 * 60;
+                
+                if (totalMenit >= bukaMenit && totalMenit <= tutupMenit) {
+                    badge.innerHTML = '🟢 BUKA';
+                    badge.className = 'status-badge status-open';
+                } else {
+                    badge.innerHTML = '🔴 TUTUP';
+                    badge.className = 'status-badge status-closed';
+                }
+            } else {
+                badge.innerHTML = '🔴 TUTUP';
+                badge.className = 'status-badge status-closed';
+            }
+        }
+
+        updateStatus();
+        setInterval(updateStatus, 1000);
+    </script>
+</body>
+</html>

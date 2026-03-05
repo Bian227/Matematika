@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quest Mean - Matematika Kelas 11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/quest.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .quest-card {
+            background: linear-gradient(145deg, #ffffff, #f8fafc);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .option-btn {
+            transition: all 0.3s ease;
+            border: 2px solid #e5e7eb;
+        }
+        
+        .option-btn:hover {
+            transform: translateX(5px);
+            border-color: #3b82f6;
+            box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.2);
+        }
+        
+        .option-btn.selected {
+            border-color: #3b82f6;
+            background: #eff6ff;
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-5px); }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-50 to-blue-50 font-poppins">
+    <!-- Audio -->
+    <audio id="correctSound" preload="auto">
+        <source src="audio/correct.mp3" type="audio/mpeg">
+    </audio>
+    <audio id="wrongSound" preload="auto">
+        <source src="audio/wrong.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Navbar -->
+    <nav class="bg-white/80 backdrop-blur-lg shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <a href="quest.html" class="text-gray-700 hover:text-blue-600 flex items-center">
+                        <svg class="w-5 h-5 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        Kembali
+                    </a>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                        Quest Mean
+                    </h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span id="userName" class="text-gray-700 font-medium bg-gray-100 px-4 py-2 rounded-lg flex items-center">
+                        <span class="w-2 h-2 bg-green-500 rounded-full mr-2 animate-pulse"></span>
+                        <span id="userNameText"></span>
+                    </span>
+                    <button onclick="Auth.logout()" class="text-red-600 hover:text-red-700 px-4 py-2 rounded-lg hover:bg-red-50 transition">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-4xl mx-auto px-4 pt-24 pb-20">
+        <div class="quest-card rounded-2xl shadow-2xl p-8">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <div class="inline-block bg-gradient-to-r from-blue-500 to-blue-600 text-white px-6 py-2 rounded-full text-sm font-bold mb-4 floating">
+                    📈 10 Soal Pilihan Ganda
+                </div>
+                <h2 class="text-4xl font-bold text-gray-800 mb-2">Quest Mean</h2>
+                <p class="text-gray-600">Uji pemahamanmu tentang mean (rata-rata)</p>
+            </div>
+
+            <!-- Progress Bar (Tanpa Timer) -->
+            <div class="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-xl p-6 mb-6">
+                <div class="flex justify-between items-center mb-4">
+                    <div class="flex items-center">
+                        <div class="bg-blue-600 text-white w-16 h-16 rounded-full flex items-center justify-center shadow-lg">
+                            <span class="text-2xl font-bold">📝</span>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600">Kerjakan soal dengan teliti</p>
+                            <p class="text-xs text-gray-500 mt-1">Tidak ada batas waktu</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-sm text-gray-600">Skor</p>
+                        <p class="text-4xl font-bold text-blue-600" id="skor">0</p>
+                    </div>
+                </div>
+                
+                <div class="flex justify-between items-center">
+                    <p class="text-sm text-gray-600">Progress</p>
+                    <p class="text-sm font-medium" id="progressText">Soal 1/10</p>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2">
+                    <div id="progressBar" class="bg-blue-600 h-2.5 rounded-full transition-all" style="width: 10%"></div>
+                </div>
+            </div>
+
+            <!-- Soal -->
+            <div id="soalContainer" class="mb-8">
+                <!-- Akan diisi JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const user = Auth.getCurrentUser();
+        if (!user) window.location.href = 'login.html';
+        document.getElementById('userNameText').textContent = user.nama;
+
+        // Database soal Mean
+        const soalList = [
+            {
+                soal: "Nilai ulangan Andi: 85, 90, 78, 92, 88. Berapakah mean dari data tersebut?",
+                pilihan: ["86.2", "86.6", "87.0", "87.4"],
+                jawaban: 1,
+                pembahasan: "Mean = (85+90+78+92+88)/5 = 433/5 = 86.6"
+            },
+            {
+                soal: "Data: 75, 80, 85, 90, 95. Berapa nilai rata-ratanya?",
+                pilihan: ["80", "83", "85", "88"],
+                jawaban: 2,
+                pembahasan: "Mean = (75+80+85+90+95)/5 = 425/5 = 85"
+            },
+            {
+                soal: "Berat badan 5 siswa: 45, 48, 50, 52, 55 kg. Rata-rata berat badan adalah...",
+                pilihan: ["48 kg", "49 kg", "50 kg", "51 kg"],
+                jawaban: 2,
+                pembahasan: "Mean = (45+48+50+52+55)/5 = 250/5 = 50 kg"
+            },
+            {
+                soal: "Nilai matematika: 7,8,6,9,7,8,10,6,5. Mean dari data tersebut adalah...",
+                pilihan: ["7.1", "7.3", "7.5", "7.7"],
+                jawaban: 1,
+                pembahasan: "Mean = (7+8+6+9+7+8+10+6+5)/9 = 66/9 = 7.3"
+            },
+            {
+                soal: "Data tinggi badan: 160, 165, 170, 175, 180 cm. Rata-rata tinggi adalah...",
+                pilihan: ["165 cm", "168 cm", "170 cm", "172 cm"],
+                jawaban: 2,
+                pembahasan: "Mean = (160+165+170+175+180)/5 = 850/5 = 170 cm"
+            },
+            {
+                soal: "Hasil panen (kg): 50, 55, 60, 65, 70. Rata-rata hasil panen adalah...",
+                pilihan: ["55 kg", "60 kg", "65 kg", "70 kg"],
+                jawaban: 1,
+                pembahasan: "Mean = (50+55+60+65+70)/5 = 300/5 = 60 kg"
+            },
+            {
+                soal: "Nilai ulangan: 80,85,90,75,70,95. Berapa mean-nya?",
+                pilihan: ["80.5", "82.5", "85.5", "87.5"],
+                jawaban: 1,
+                pembahasan: "Mean = (80+85+90+75+70+95)/6 = 495/6 = 82.5"
+            },
+            {
+                soal: "Suhu ruangan (°C): 25,26,27,28,29,30. Rata-rata suhu adalah...",
+                pilihan: ["27°C", "27.5°C", "28°C", "28.5°C"],
+                jawaban: 1,
+                pembahasan: "Mean = (25+26+27+28+29+30)/6 = 165/6 = 27.5°C"
+            },
+            {
+                soal: "Data: 10,20,30,40,50. Mean dari data tersebut adalah...",
+                pilihan: ["25", "30", "35", "40"],
+                jawaban: 1,
+                pembahasan: "Mean = (10+20+30+40+50)/5 = 150/5 = 30"
+            },
+            {
+                soal: "Berat apel (gram): 100,150,200,250,300. Rata-rata berat apel adalah...",
+                pilihan: ["180 g", "200 g", "220 g", "250 g"],
+                jawaban: 1,
+                pembahasan: "Mean = (100+150+200+250+300)/5 = 1000/5 = 200 g"
+            }
+        ];
+
+        const totalSoal = soalList.length;
+        let currentIndex = 0;
+        let jawaban = new Array(totalSoal).fill(null);
+        let benarCount = 0;
+
+        // Hitung skor awal
+        function updateSkor() {
+            const skor = (benarCount / totalSoal) * 100;
+            document.getElementById('skor').textContent = Math.round(skor);
+        }
+
+        function playSound(type) {
+            const sound = document.getElementById(type === 'correct' ? 'correctSound' : 'wrongSound');
+            sound.play().catch(e => console.log('Audio error:', e));
+        }
+
+        // Render soal
+        function renderSoal() {
+            const container = document.getElementById('soalContainer');
+            const q = soalList[currentIndex];
+            
+            const pilihanHtml = q.pilihan.map((p, i) => {
+                const isSelected = jawaban[currentIndex] === i;
+                const letter = String.fromCharCode(65 + i);
+                const letterColors = ['bg-blue-100 text-blue-700', 'bg-green-100 text-green-700', 'bg-yellow-100 text-yellow-700', 'bg-purple-100 text-purple-700'];
+                
+                return `
+                    <button onclick="pilihJawaban(${i})" 
+                        class="option-btn w-full flex items-center p-4 bg-white rounded-xl border-2 ${isSelected ? 'border-blue-500 bg-blue-50' : 'border-gray-200 hover:border-blue-300 hover:bg-blue-50'} transition-all mb-3">
+                        <span class="w-10 h-10 rounded-full ${letterColors[i]} flex items-center justify-center font-bold text-lg mr-4">
+                            ${letter}
+                        </span>
+                        <span class="flex-1 text-left text-gray-800">${p}</span>
+                        ${isSelected ? '<span class="text-blue-600 ml-3">✓</span>' : ''}
+                    </button>
+                `;
+            }).join('');
+            
+            container.innerHTML = `
+                <div class="bg-gray-50 p-6 rounded-xl">
+                    <div class="flex items-start mb-6">
+                        <span class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white w-10 h-10 rounded-full flex items-center justify-center font-bold mr-4 shadow-md">
+                            ${currentIndex + 1}
+                        </span>
+                        <p class="font-semibold text-lg flex-1 text-gray-800">${q.soal}</p>
+                    </div>
+                    
+                    <div class="space-y-2">
+                        ${pilihanHtml}
+                    </div>
+                    
+                    ${jawaban[currentIndex] !== null ? `
+                        <div class="mt-6 p-4 ${jawaban[currentIndex] === q.jawaban ? 'bg-green-100 border-l-4 border-green-500' : 'bg-red-100 border-l-4 border-red-500'} rounded-lg">
+                            <div class="flex items-center">
+                                <span class="text-2xl mr-3">${jawaban[currentIndex] === q.jawaban ? '✅' : '❌'}</span>
+                                <div>
+                                    <p class="font-semibold ${jawaban[currentIndex] === q.jawaban ? 'text-green-700' : 'text-red-700'}">
+                                        ${jawaban[currentIndex] === q.jawaban ? 'Jawaban Benar!' : 'Jawaban Salah!'}
+                                    </p>
+                                    <p class="text-sm mt-1 text-gray-600">${q.pembahasan}</p>
+                                </div>
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+            
+            document.getElementById('progressText').textContent = `Soal ${currentIndex + 1}/${totalSoal}`;
+            document.getElementById('progressBar').style.width = `${((currentIndex + 1) / totalSoal) * 100}%`;
+        }
+
+        // Pilih jawaban
+        window.pilihJawaban = function(nilai) {
+            const q = soalList[currentIndex];
+            const previousJawaban = jawaban[currentIndex];
+            
+            jawaban[currentIndex] = nilai;
+            
+            // Update benarCount
+            if (previousJawaban !== null) {
+                if (previousJawaban === q.jawaban) benarCount--;
+                if (nilai === q.jawaban) benarCount++;
+            } else {
+                if (nilai === q.jawaban) benarCount++;
+            }
+            
+            updateSkor();
+            
+            // Sound effect
+            if (nilai === q.jawaban) {
+                playSound('correct');
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Benar!',
+                    text: '+1 poin',
+                    timer: 800,
+                    showConfirmButton: false,
+                    position: 'top-end',
+                    toast: true
+                });
+            } else {
+                playSound('wrong');
+                Swal.fire({
+                    icon: 'error',
+                    title: 'Salah!',
+                    text: q.pembahasan,
+                    timer: 1500,
+                    showConfirmButton: false,
+                    position: 'top-end',
+                    toast: true
+                });
+            }
+            
+            renderSoal();
+            
+            // Jika sudah soal terakhir, jangan auto next
+            if (currentIndex < totalSoal - 1) {
+                // Auto next setelah 1.5 detik
+                setTimeout(() => {
+                    currentIndex++;
+                    renderSoal();
+                }, 1500);
+            } else {
+                // Jika sudah soal terakhir, submit setelah delay
+                setTimeout(() => {
+                    submitQuest();
+                }, 1500);
+            }
+        };
+
+        // Submit quest
+        function submitQuest() {
+            const skorFinal = Math.round((benarCount / totalSoal) * 100);
+            
+            // Simpan ke questHistory
+            const history = JSON.parse(localStorage.getItem('questHistory') || '[]');
+            history.push({
+                id: Date.now(),
+                userId: user.id,
+                userName: user.nama,
+                userEmail: user.email,
+                role: user.role,
+                materi: 'mean',
+                isCustom: false,
+                skor: skorFinal,
+                benar: benarCount,
+                salah: totalSoal - benarCount,
+                totalSoal: totalSoal,
+                tanggal: new Date().toISOString(),
+                jawaban: jawaban
+            });
+            localStorage.setItem('questHistory', JSON.stringify(history));
+            
+            // Simpan ke guruData
+            const guruData = JSON.parse(localStorage.getItem('guruData') || '[]');
+            guruData.push({
+                id: Date.now(),
+                userId: user.id,
+                userName: user.nama,
+                userEmail: user.email,
+                role: user.role,
+                materi: 'mean',
+                isCustom: false,
+                skor: skorFinal,
+                benar: benarCount,
+                salah: totalSoal - benarCount,
+                totalSoal: totalSoal,
+                tanggal: new Date().toISOString()
+            });
+            localStorage.setItem('guruData', JSON.stringify(guruData));
+            
+            // Tampilkan hasil
+            Swal.fire({
+                icon: 'success',
+                title: 'Quest Selesai!',
+                html: `
+                    <div class="text-center">
+                        <span class="text-6xl mb-4 block">🎉</span>
+                        <p class="text-2xl font-bold mb-2">Skor Kamu</p>
+                        <p class="text-5xl font-bold text-blue-600 mb-4">${skorFinal}</p>
+                        <div class="flex justify-center space-x-6 mb-4">
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-green-600">${benarCount}</p>
+                                <p class="text-xs text-gray-600">Benar</p>
+                            </div>
+                            <div class="text-center">
+                                <p class="text-2xl font-bold text-red-600">${totalSoal - benarCount}</p>
+                                <p class="text-xs text-gray-600">Salah</p>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600">10 soal Mean telah dikerjakan</p>
+                    </div>
+                `,
+                confirmButtonText: 'Lihat History',
+                confirmButtonColor: '#3B82F6',
+                showCancelButton: true,
+                cancelButtonText: 'Kembali ke Quest',
+                cancelButtonColor: '#6B7280'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    window.location.href = 'history.html';
+                } else {
+                    window.location.href = 'quest.html';
+                }
+            });
+        }
+
+        // Initialize
+        renderSoal();
+    </script>
+</body>
+</html>

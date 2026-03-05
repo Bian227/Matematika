@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nilai per Materi - SMKN 12 Jakarta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/guru.js"></script>
+    <script src="js/quest.js"></script>
+    <script src="js/notification.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Sidebar Navigation */
+        .sidebar-nav {
+            position: fixed;
+            left: 0;
+            top: 0;
+            height: 100vh;
+            width: 280px;
+            background: white;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.08);
+            z-index: 40;
+            overflow-y: auto;
+            transition: all 0.3s ease;
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            transition: margin-left 0.3s ease;
+        }
+        
+        @media (max-width: 1024px) {
+            .sidebar-nav {
+                transform: translateX(-100%);
+            }
+            .sidebar-nav.show {
+                transform: translateX(0);
+            }
+            .main-content {
+                margin-left: 0;
+            }
+        }
+        
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 14px 20px;
+            margin: 4px 12px;
+            border-radius: 12px;
+            color: #4b5563;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+        
+        .nav-item:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateX(5px);
+            box-shadow: 0 10px 15px -3px rgba(102, 126, 234, 0.3);
+        }
+        
+        .nav-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .nav-item i {
+            width: 24px;
+            margin-right: 12px;
+            font-size: 1.2rem;
+        }
+        
+        /* Top Bar */
+        .top-bar {
+            background: white;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            padding: 12px 30px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+        
+        /* Profile Section */
+        .profile-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .profile-photo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #667eea;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+        }
+        
+        .profile-photo:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.5);
+        }
+        
+        /* Profile Container */
+        .profile-container {
+            position: relative;
+        }
+        
+        /* Profile Dropdown */
+        .profile-dropdown {
+            position: absolute;
+            right: 0;
+            top: calc(100% + 10px);
+            width: 300px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            z-index: 100;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+        
+        .profile-dropdown.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        .profile-trigger {
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            border-radius: 12px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+        
+        .profile-trigger:hover {
+            background: #f3f4f6;
+        }
+        
+        /* Mobile menu button */
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            left: 20px;
+            top: 15px;
+            z-index: 50;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 12px;
+            border-radius: 12px;
+            cursor: pointer;
+            box-shadow: 0 10px 20px -5px rgba(102, 126, 234, 0.4);
+        }
+        
+        @media (max-width: 1024px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+        }
+        
+        /* Hero Section dengan Background Logo */
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('SMKN 12 JAKARTA.png');
+            background-size: 200px;
+            background-repeat: repeat;
+            opacity: 0.05;
+            z-index: 1;
+        }
+        
+        .hero-gradient::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255,255,255,0.1) 0%, transparent 60%);
+            z-index: 2;
+        }
+        
+        /* Materi Card */
+        .materi-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            background: white;
+            border: 1px solid #e5e7eb;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+        }
+        
+        .materi-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 40px -10px rgba(59, 130, 246, 0.3);
+        }
+        
+        .materi-card.mean:hover { border-color: #3b82f6; }
+        .materi-card.median:hover { border-color: #22c55e; }
+        .materi-card.modus:hover { border-color: #a855f7; }
+        
+        /* Stat Card */
+        .stat-card {
+            transition: all 0.3s ease;
+            background: white;
+            border: 1px solid #e5e7eb;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px -10px rgba(59, 130, 246, 0.2);
+        }
+        
+        /* Student Row */
+        .student-row {
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+        
+        .student-row:hover {
+            transform: translateX(5px);
+            border-left-color: #3b82f6;
+            background: #f8fafc;
+        }
+        
+        /* Floating Animation */
+        .floating {
+            animation: floating 4s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Pulse Animation */
+        .pulse {
+            animation: pulse 2.5s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        /* Stat Number */
+        .stat-number {
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+        }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 10px;
+        }
+        
+        ::-webkit-scrollbar-thumb:hover {
+            background: #64748b;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-poppins">
+    <!-- Mobile Menu Button -->
+    <div class="mobile-menu-btn" onclick="toggleMobileMenu()">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div id="sidebarNav" class="sidebar-nav">
+        <div class="p-6 border-b border-gray-100 text-center">
+            <div class="flex items-center justify-center mb-4">
+                <img src="SMKN 12 JAKARTA.png" alt="SMKN 12 Jakarta" class="w-16 h-16 object-contain">
+            </div>
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                MathEdu
+            </h1>
+            <p class="text-xs text-gray-500 mt-2">SMKN 12 Jakarta</p>
+        </div>
+        
+        <div class="py-4">
+            <a href="guru-dashboard.html" class="nav-item">
+                <i>📊</i>
+                <span>Dashboard</span>
+            </a>
+            <a href="guru-add-quest.html" class="nav-item">
+                <i>➕</i>
+                <span>Tambah Quest</span>
+            </a>
+            <a href="daftar-guru.html" class="nav-item">
+                <i>👨‍🏫</i>
+                <span>Daftar Guru</span>
+            </a>
+            <a href="siswa-siswi.html" class="nav-item">
+                <i>👥</i>
+                <span>Siswa/Siswi</span>
+            </a>
+            <a href="guru-nilai-materi.html" class="nav-item active">
+                <i>📊</i>
+                <span>Nilai per Materi</span>
+            </a>
+            <a href="guru-nilai-custom.html" class="nav-item relative">
+                <i>✨</i>
+                <span>Nilai Custom</span>
+                <span class="absolute right-4 bg-red-500 text-white text-xs px-2 py-1 rounded-full animate-pulse">NEW</span>
+            </a>
+            <a href="grup-diskusi.html" class="nav-item">
+                <i>💬</i>
+                <span>Grup Diskusi</span>
+            </a>
+        </div>
+        
+        <div class="absolute bottom-0 w-full p-6 border-t border-gray-100 bg-gray-50">
+            <div class="text-xs text-gray-500 text-center">
+                <p>© 2024 MathEdu</p>
+                <p>Versi 2.0.0</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Top Bar with Profile (TANPA ROLE) -->
+        <div class="top-bar">
+            <div class="profile-section">
+                <!-- Notification Bell -->
+                <div class="relative">
+                    <button onclick="toggleNotification()" class="relative p-3 text-gray-700 hover:text-blue-600 hover:bg-gray-100 rounded-xl transition">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"></path>
+                        </svg>
+                        <span id="notifBadge" class="absolute top-1 right-1 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center hidden"></span>
+                    </button>
+                    <div id="notifDropdown" class="hidden absolute right-0 mt-2 w-80 bg-white rounded-2xl shadow-2xl border border-gray-100 z-50"></div>
+                </div>
+                
+                <!-- Profile dengan Foto (TANPA ROLE) -->
+                <div class="profile-container">
+                    <div onclick="toggleProfileDropdown()" class="profile-trigger">
+                        <img 
+                            id="profilePhoto" 
+                            src="" 
+                            alt="Profile" 
+                            class="w-12 h-12 rounded-full object-cover border-2 border-blue-500"
+                            onerror="this.src='https://ui-avatars.com/api/?name=' + encodeURIComponent(user?.nama || 'Guru') + '&background=667eea&color=fff&size=128'"
+                        >
+                        <div class="flex flex-col">
+                            <span id="userNameText" class="text-sm font-semibold text-gray-800"></span>
+                        </div>
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                        </svg>
+                    </div>
+                    
+                    <!-- Profile Dropdown -->
+                    <div id="profileDropdown" class="profile-dropdown">
+                        <div class="p-4 border-b">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-14 h-14 rounded-full overflow-hidden border-2 border-blue-500">
+                                    <img id="dropdownProfilePhoto" src="" alt="Profile" class="w-full h-full object-cover">
+                                </div>
+                                <div>
+                                    <p id="dropdownUserName" class="font-semibold text-gray-800 text-lg"></p>
+                                    <p id="dropdownUserEmail" class="text-xs text-gray-500"></p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="p-2">
+                            <a href="profile.html" class="flex items-center space-x-3 px-4 py-3 hover:bg-gray-50 rounded-xl transition">
+                                <svg class="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                                <span class="text-sm text-gray-700">Lihat Profile</span>
+                            </a>
+                          
+                            
+                            <div class="border-t my-2"></div>
+                            
+                            <button onclick="Auth.logout()" class="w-full flex items-center space-x-3 px-4 py-3 hover:bg-red-50 rounded-xl transition text-left">
+                                <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path>
+                                </svg>
+                                <span class="text-sm text-red-600 font-medium">Logout</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Hero Section -->
+        <div class="hero-gradient text-white pt-12 pb-20 relative overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="flex flex-col lg:flex-row items-center justify-between animate-slide-up">
+                    <div class="text-center lg:text-left mb-8 lg:mb-0">
+                        <div class="inline-block bg-white/10 backdrop-blur-md px-6 py-2 rounded-full mb-6 border border-white/30">
+                            <span class="text-sm font-semibold flex items-center">
+                                <span class="w-2 h-2 bg-green-400 rounded-full animate-pulse mr-2"></span>
+                                <img src="SMKN 12 JAKARTA.png" class="w-4 h-4 mr-2 object-contain">
+                                Nilai per Materi - SMKN 12 Jakarta
+                            </span>
+                        </div>
+                        
+                        <h2 class="text-4xl lg:text-5xl font-extrabold mb-2 glow-text">
+                            Pantau Nilai <span class="text-yellow-300">Siswa</span>
+                        </h2>
+                        <p class="text-xl text-white/90">Lihat statistik nilai Mean, Median, dan Modus</p>
+                    </div>
+                    
+                    <div class="flex space-x-4">
+                        <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl text-center border border-white/30">
+                            <span class="text-3xl font-bold text-white" id="totalSiswaStat">0</span>
+                            <p class="text-xs text-white/80">Total Siswa</p>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl text-center border border-white/30">
+                            <span class="text-3xl font-bold text-white" id="totalQuestStat">0</span>
+                            <p class="text-xs text-white/80">Total Quest</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Materi Tabs -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 relative z-20">
+            <div class="bg-white rounded-2xl shadow-xl p-2 inline-flex mb-8">
+                <button onclick="switchMateri('mean')" id="tabMean" class="px-8 py-3 rounded-xl font-semibold text-base bg-blue-600 text-white transition-all duration-300">
+                    📈 Mean
+                </button>
+                <button onclick="switchMateri('median')" id="tabMedian" class="px-8 py-3 rounded-xl font-semibold text-base text-gray-600 hover:bg-gray-100 transition-all duration-300">
+                    📉 Median
+                </button>
+                <button onclick="switchMateri('modus')" id="tabModus" class="px-8 py-3 rounded-xl font-semibold text-base text-gray-600 hover:bg-gray-100 transition-all duration-300">
+                    🔢 Modus
+                </button>
+            </div>
+
+            <!-- Statistik Ringkasan -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8" id="statsRingkasan">
+                <!-- Akan diisi JavaScript -->
+            </div>
+
+            <!-- Tabel Nilai Siswa -->
+            <div class="bg-white rounded-2xl shadow-xl overflow-hidden">
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-600 p-6 text-white">
+                    <div class="flex items-center">
+                        <span class="text-3xl mr-4" id="materiIcon">📈</span>
+                        <h3 class="text-2xl font-bold" id="materiTitle">Nilai Mean</h3>
+                    </div>
+                </div>
+                
+                <div class="p-6">
+                    <!-- Search Bar -->
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="relative w-64">
+                            <input type="text" id="searchInput" placeholder="Cari siswa..." class="w-full px-4 py-2 pl-10 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500">
+                            <svg class="w-5 h-5 text-gray-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                            </svg>
+                        </div>
+                        <select id="sortSelect" onchange="sortNilai()" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="nama">Urut Nama</option>
+                            <option value="nilaiTertinggi">Nilai Tertinggi</option>
+                            <option value="nilaiTerendah">Nilai Terendah</option>
+                        </select>
+                    </div>
+
+                    <!-- Tabel -->
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">No</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nama Siswa</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kelas</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Nilai</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+                                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tanggal</th>
+                                </tr>
+                            </thead>
+                            <tbody id="nilaiTableBody" class="bg-white divide-y divide-gray-200">
+                                <!-- Akan diisi JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Empty State -->
+                    <div id="emptyState" class="hidden text-center py-12">
+                        <div class="w-24 h-24 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                            <span class="text-4xl text-gray-400">📭</span>
+                        </div>
+                        <p class="text-gray-500 text-lg font-medium">Belum ada data nilai</p>
+                        <p class="text-gray-400 text-sm mt-2">Siswa belum mengerjakan quest materi ini</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const user = Auth.getCurrentUser();
+        if (!user || user.role !== 'guru') {
+            window.location.href = 'login.html';
+        }
+
+        // State
+        let currentMateri = 'mean';
+        let allStudents = [];
+        let filteredStudents = [];
+        let nilaiData = {};
+        let guruData = [];
+
+        // Toggle mobile menu
+        function toggleMobileMenu() {
+            document.getElementById('sidebarNav').classList.toggle('show');
+        }
+
+        // Toggle profile dropdown
+        function toggleProfileDropdown() {
+            document.getElementById('profileDropdown').classList.toggle('show');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.profile-container')) {
+                document.getElementById('profileDropdown')?.classList.remove('show');
+            }
+        });
+
+        // Tampilkan info user
+        function updateProfilePhoto() {
+            const profilePhoto = document.getElementById('profilePhoto');
+            const dropdownPhoto = document.getElementById('dropdownProfilePhoto');
+            
+            if (user.avatar) {
+                profilePhoto.src = user.avatar;
+                dropdownPhoto.src = user.avatar;
+            } else {
+                const avatarUrl = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.nama)}&background=667eea&color=fff&size=128`;
+                profilePhoto.src = avatarUrl;
+                dropdownPhoto.src = avatarUrl;
+            }
+        }
+
+        document.getElementById('userNameText').innerHTML = user.nama;
+        document.getElementById('dropdownUserName').innerHTML = user.nama;
+        document.getElementById('dropdownUserEmail').innerHTML = user.email;
+
+        updateProfilePhoto();
+
+        window.addEventListener('avatarUpdated', function(e) {
+            if (e.detail.userId == user.id) {
+                user.avatar = e.detail.avatar;
+                updateProfilePhoto();
+            }
+        });
+
+        // Fungsi untuk mendapatkan status nilai
+        function getStatusNilai(skor) {
+            if (skor === 100) return { text: 'Sangat Baik', bg: 'bg-purple-100', textColor: 'text-purple-700' };
+            if (skor >= 90) return { text: 'Baik', bg: 'bg-green-100', textColor: 'text-green-700' };
+            if (skor >= 80) return { text: 'Cukup', bg: 'bg-yellow-100', textColor: 'text-yellow-700' };
+            return { text: 'Remedial', bg: 'bg-red-100', textColor: 'text-red-700' };
+        }
+
+        // Load data
+        function loadData() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            guruData = JSON.parse(localStorage.getItem('guruData') || '[]');
+            
+            // Filter siswa (hanya siswa/siswi)
+            allStudents = users.filter(u => u.role === 'siswa' || u.role === 'siswi');
+            
+            // Update total stats
+            document.getElementById('totalSiswaStat').textContent = allStudents.length;
+            document.getElementById('totalQuestStat').textContent = guruData.length;
+            
+            // Group nilai by siswa per materi
+            nilaiData = {
+                mean: {},
+                median: {},
+                modus: {}
+            };
+            
+            // Inisialisasi semua siswa dengan null
+            allStudents.forEach(siswa => {
+                nilaiData.mean[siswa.id] = null;
+                nilaiData.median[siswa.id] = null;
+                nilaiData.modus[siswa.id] = null;
+            });
+            
+            // Isi data nilai dari guruData
+            guruData.forEach(d => {
+                if (!d.isCustom && d.materi) {
+                    const userId = d.userId;
+                    const materi = d.materi;
+                    
+                    // Cari siswa berdasarkan ID
+                    const siswa = allStudents.find(s => s.id == userId);
+                    
+                    if (siswa && nilaiData[materi]) {
+                        nilaiData[materi][userId] = {
+                            skor: d.skor || 0,
+                            tanggal: d.tanggal || new Date().toISOString(),
+                            nama: d.userName || siswa.nama
+                        };
+                    }
+                }
+            });
+            
+            // Render materi pertama
+            renderMateri(currentMateri);
+        }
+
+        // Switch materi
+        window.switchMateri = function(materi) {
+            currentMateri = materi;
+            
+            // Update tabs
+            ['mean', 'median', 'modus'].forEach(m => {
+                const tab = document.getElementById(`tab${m.charAt(0).toUpperCase() + m.slice(1)}`);
+                if (m === materi) {
+                    tab.classList.remove('text-gray-600', 'hover:bg-gray-100');
+                    tab.classList.add('bg-blue-600', 'text-white');
+                } else {
+                    tab.classList.remove('bg-blue-600', 'text-white');
+                    tab.classList.add('text-gray-600', 'hover:bg-gray-100');
+                }
+            });
+            
+            // Update icon and title
+            const icons = {
+                mean: '📈',
+                median: '📉',
+                modus: '🔢'
+            };
+            const titles = {
+                mean: 'Nilai Mean',
+                median: 'Nilai Median',
+                modus: 'Nilai Modus'
+            };
+            
+            document.getElementById('materiIcon').textContent = icons[materi];
+            document.getElementById('materiTitle').textContent = titles[materi];
+            
+            renderMateri(materi);
+        };
+
+        // Render materi
+        function renderMateri(materi) {
+            const data = nilaiData[materi];
+            
+            // Filter siswa yang memiliki nilai untuk materi ini
+            const siswaList = allStudents.filter(s => data[s.id] !== null);
+            
+            // Update stats ringkasan
+            const nilaiArray = siswaList.map(s => data[s.id].skor);
+            const rataRata = nilaiArray.length > 0 ? (nilaiArray.reduce((a, b) => a + b, 0) / nilaiArray.length).toFixed(2) : 0;
+            const tertinggi = nilaiArray.length > 0 ? Math.max(...nilaiArray) : 0;
+            const terendah = nilaiArray.length > 0 ? Math.min(...nilaiArray) : 0;
+            
+            document.getElementById('statsRingkasan').innerHTML = `
+                <div class="stat-card rounded-xl p-6">
+                    <p class="text-gray-600 text-sm mb-1">Rata-rata</p>
+                    <p class="text-3xl font-bold text-blue-600">${rataRata}</p>
+                </div>
+                <div class="stat-card rounded-xl p-6">
+                    <p class="text-gray-600 text-sm mb-1">Tertinggi</p>
+                    <p class="text-3xl font-bold text-green-600">${tertinggi}</p>
+                </div>
+                <div class="stat-card rounded-xl p-6">
+                    <p class="text-gray-600 text-sm mb-1">Terendah</p>
+                    <p class="text-3xl font-bold text-red-600">${terendah}</p>
+                </div>
+                <div class="stat-card rounded-xl p-6">
+                    <p class="text-gray-600 text-sm mb-1">Total Siswa</p>
+                    <p class="text-3xl font-bold text-purple-600">${siswaList.length}</p>
+                </div>
+            `;
+            
+            // Filter berdasarkan search
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            filteredStudents = siswaList.filter(s => 
+                s.nama.toLowerCase().includes(searchTerm) || 
+                (s.email || '').toLowerCase().includes(searchTerm)
+            );
+            
+            renderTable();
+        }
+
+        // Render table
+        function renderTable() {
+            const tbody = document.getElementById('nilaiTableBody');
+            const emptyState = document.getElementById('emptyState');
+            
+            if (filteredStudents.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            
+            emptyState.classList.add('hidden');
+            
+            tbody.innerHTML = filteredStudents.map((siswa, index) => {
+                const nilai = nilaiData[currentMateri][siswa.id];
+                
+                // Pastikan nilai ada
+                if (!nilai) return '';
+                
+                const status = getStatusNilai(nilai.skor);
+                
+                // Format tanggal
+                let tanggalFormatted = '-';
+                if (nilai.tanggal) {
+                    try {
+                        tanggalFormatted = new Date(nilai.tanggal).toLocaleDateString('id-ID', {
+                            day: 'numeric',
+                            month: 'long',
+                            year: 'numeric'
+                        });
+                    } catch (e) {
+                        tanggalFormatted = '-';
+                    }
+                }
+                
+                return `
+                    <tr class="student-row">
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${index + 1}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <div class="flex items-center">
+                                <div class="w-8 h-8 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center text-white font-bold text-sm mr-3">
+                                    ${siswa.nama.charAt(0).toUpperCase()}
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-900">${siswa.nama}</p>
+                                    <p class="text-xs text-gray-500">${siswa.email || '-'}</p>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">${siswa.kelas || 'XI'}</td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="text-2xl font-bold ${status.textColor}">${nilai.skor}</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap">
+                            <span class="px-3 py-1 ${status.bg} ${status.textColor} rounded-full text-xs font-semibold">${status.text}</span>
+                        </td>
+                        <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                            ${tanggalFormatted}
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // Search
+        document.getElementById('searchInput').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            filteredStudents = allStudents.filter(s => 
+                nilaiData[currentMateri][s.id] !== null && 
+                (s.nama.toLowerCase().includes(searchTerm) || 
+                (s.email || '').toLowerCase().includes(searchTerm))
+            );
+            renderTable();
+        });
+
+        // Sort
+        window.sortNilai = function() {
+            const sortBy = document.getElementById('sortSelect').value;
+            
+            if (sortBy === 'nama') {
+                filteredStudents.sort((a, b) => a.nama.localeCompare(b.nama));
+            } else if (sortBy === 'nilaiTertinggi') {
+                filteredStudents.sort((a, b) => {
+                    const nilaiA = nilaiData[currentMateri][a.id]?.skor || 0;
+                    const nilaiB = nilaiData[currentMateri][b.id]?.skor || 0;
+                    return nilaiB - nilaiA;
+                });
+            } else if (sortBy === 'nilaiTerendah') {
+                filteredStudents.sort((a, b) => {
+                    const nilaiA = nilaiData[currentMateri][a.id]?.skor || 0;
+                    const nilaiB = nilaiData[currentMateri][b.id]?.skor || 0;
+                    return nilaiA - nilaiB;
+                });
+            }
+            
+            renderTable();
+        };
+
+        // Notification functions
+        function toggleNotification() {
+            const dropdown = document.getElementById('notifDropdown');
+            dropdown.classList.toggle('hidden');
+            if (!dropdown.classList.contains('hidden')) {
+                loadNotifications();
+            }
+        }
+
+        function loadNotifications() {
+            const notifications = JSON.parse(localStorage.getItem('notifications') || '[]');
+            const userNotifications = notifications.filter(n => n.target === 'all' || n.target === 'guru');
+            
+            const dropdown = document.getElementById('notifDropdown');
+            const badge = document.getElementById('notifBadge');
+            
+            badge.classList.add('hidden');
+
+            if (userNotifications.length === 0) {
+                dropdown.innerHTML = `
+                    <div class="p-6 text-center">
+                        <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-3">
+                            <span class="text-2xl text-gray-400">🔔</span>
+                        </div>
+                        <p class="text-gray-500">Tidak ada notifikasi</p>
+                    </div>
+                `;
+            } else {
+                dropdown.innerHTML = `
+                    <div class="p-4 border-b bg-gradient-to-r from-blue-50 to-indigo-50">
+                        <h3 class="font-bold text-gray-800">Notifikasi</h3>
+                    </div>
+                    <div class="max-h-96 overflow-y-auto">
+                        ${userNotifications.sort((a,b) => new Date(b.tanggal) - new Date(a.tanggal)).map(n => `
+                            <div class="p-4 hover:bg-gray-50 border-b">
+                                <p class="font-semibold text-sm">${n.judul}</p>
+                                <p class="text-xs text-gray-600 mt-1">${n.pesan}</p>
+                                <p class="text-xs text-gray-400 mt-1">${new Date(n.tanggal).toLocaleString('id-ID')}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                `;
+            }
+        }
+
+        // Generate dummy data untuk testing
+        function generateDummyData() {
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            let guruData = JSON.parse(localStorage.getItem('guruData') || '[]');
+            
+            // Cek apakah sudah ada data
+            if (guruData.length === 0) {
+                const dummyData = [];
+                const siswaList = users.filter(u => u.role === 'siswa' || u.role === 'siswi');
+                
+                if (siswaList.length > 0) {
+                    ['mean', 'median', 'modus'].forEach(materi => {
+                        siswaList.forEach(siswa => {
+                            // Random apakah siswa mengerjakan (70% chance)
+                            if (Math.random() > 0.3) {
+                                const skor = Math.floor(Math.random() * 41) + 60; // 60-100
+                                const benar = Math.floor(skor / 10);
+                                const salah = 10 - benar;
+                                
+                                dummyData.push({
+                                    id: Date.now() + Math.random() * 1000,
+                                    userId: siswa.id,
+                                    userName: siswa.nama,
+                                    userEmail: siswa.email,
+                                    role: siswa.role,
+                                    materi: materi,
+                                    isCustom: false,
+                                    skor: skor,
+                                    benar: benar,
+                                    salah: salah,
+                                    totalSoal: 10,
+                                    tanggal: new Date(Date.now() - Math.random() * 30 * 24 * 60 * 60 * 1000).toISOString()
+                                });
+                            }
+                        });
+                    });
+                    
+                    localStorage.setItem('guruData', JSON.stringify(dummyData));
+                    console.log('✅ Dummy data generated');
+                }
+            }
+        }
+
+        // Initialize
+        generateDummyData();
+        loadData();
+    </script>
+</body>
+</html>

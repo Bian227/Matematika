@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Median - Matematika Kelas 11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        .math-formula {
+            background: linear-gradient(145deg, #f3f4f6, #ffffff);
+            padding: 1.5rem 2rem;
+            border-radius: 1rem;
+            font-family: monospace;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+        .math-fraction {
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .math-fraction span {
+            display: block;
+        }
+        .math-fraction .top {
+            border-bottom: 2px solid currentColor;
+            padding: 0 0.2rem;
+        }
+        .video-btn {
+            background: linear-gradient(135deg, #f97316, #f59e0b);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.3);
+        }
+        .video-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.4);
+        }
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .video-modal.show {
+            display: flex;
+        }
+        .video-container {
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+        }
+        .video-content {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+        }
+        .video-content iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-poppins">
+    <!-- Video Modal -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-container">
+            <div class="bg-gradient-to-r from-green-600 to-emerald-600 text-white p-4 flex justify-between items-center">
+                <h3 class="font-bold">📺 Video Pembelajaran Median</h3>
+                <button onclick="closeVideoModal()" class="text-white hover:text-gray-200 text-2xl">&times;</button>
+            </div>
+            <div class="video-content">
+                <div id="videoPlayer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        Kembali
+                    </a>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                        MathEdu
+                    </h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="login.html" class="px-6 py-2 border-2 border-blue-600 text-blue-600 rounded-xl font-semibold hover:bg-blue-50 transition">
+                        Login
+                    </a>
+                    <a href="register.html" class="px-6 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold hover:shadow-lg transition">
+                        Register
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-4 pt-24 pb-20">
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <span class="text-6xl mb-4 inline-block">📉</span>
+                <h1 class="text-4xl font-bold text-green-600 mb-2">Median (Nilai Tengah)</h1>
+            </div>
+
+            <!-- Pengertian -->
+            <div class="bg-green-50 p-6 rounded-xl mb-8">
+                <h2 class="text-xl font-bold mb-3 flex items-center">
+                    <span class="bg-green-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3">📖</span>
+                    Pengertian
+                </h2>
+                <p class="text-gray-700 leading-relaxed">
+                    Median adalah nilai tengah dari sekumpulan data yang telah diurutkan dari nilai terkecil hingga terbesar.
+                </p>
+            </div>
+
+            <!-- Rumus Median -->
+            <div class="bg-gray-50 p-6 rounded-xl mb-8">
+                <h2 class="text-xl font-bold mb-4 flex items-center">
+                    <span class="bg-gray-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3">📐</span>
+                    Rumus Median
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <!-- Data Ganjil -->
+                    <div class="bg-white p-6 rounded-xl border-2 border-green-200">
+                        <h3 class="text-lg font-bold text-green-600 mb-4 text-center">📊 Data Ganjil</h3>
+                        <div class="flex justify-center mb-4">
+                            <div class="math-formula">
+                                Me = X<sub class="math-sub">(n+1)/2</sub>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 text-center">
+                            Median adalah data ke-<strong>(n+1)/2</strong> setelah diurutkan
+                        </p>
+                        <div class="mt-4 p-3 bg-green-50 rounded-lg">
+                            <p class="text-sm font-medium">Contoh: n = 9</p>
+                            <p class="text-sm">Median = data ke-(9+1)/2 = data ke-5</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Data Genap -->
+                    <div class="bg-white p-6 rounded-xl border-2 border-green-200">
+                        <h3 class="text-lg font-bold text-green-600 mb-4 text-center">📊 Data Genap</h3>
+                        <div class="flex justify-center mb-4">
+                            <div class="math-formula">
+                                Me = <span class="math-fraction"><span class="top">X<sub>n/2</sub> + X<sub>(n/2)+1</sub></span><span>2</span></span>
+                            </div>
+                        </div>
+                        <p class="text-sm text-gray-600 text-center">
+                            Median adalah rata-rata dari dua data tengah
+                        </p>
+                        <div class="mt-4 p-3 bg-green-50 rounded-lg">
+                            <p class="text-sm font-medium">Contoh: n = 10</p>
+                            <p class="text-sm">Median = (data ke-5 + data ke-6) / 2</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Keterangan -->
+                <div class="mt-6 bg-white p-4 rounded-lg text-sm text-gray-600">
+                    <p><strong>Keterangan:</strong></p>
+                    <p>Me = Median</p>
+                    <p>X = data ke-... setelah diurutkan</p>
+                    <p>n = banyaknya data</p>
+                </div>
+            </div>
+
+            <!-- Contoh Soal -->
+            <div class="bg-white border-2 border-green-200 p-6 rounded-xl mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold flex items-center">
+                        <span class="bg-green-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3">✏️</span>
+                        Contoh Soal
+                    </h2>
+                    <button onclick="openVideoModal()" class="video-btn">
+                        <span>📺</span>
+                        Terapkan Video Pembelajaran
+                        <span>▶️</span>
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <p class="font-semibold text-gray-800">Soal:</p>
+                        <p class="text-gray-700 mt-1">Data: 5,6,6,7,7,8,8,9,10. Tentukan median!</p>
+                    </div>
+                    
+                    <div>
+                        <p class="font-semibold text-gray-800">Jawaban:</p>
+                        <p class="text-2xl font-bold text-green-600 mt-1">7</p>
+                    </div>
+                    
+                    <div>
+                        <p class="font-semibold text-gray-800">Pembahasan:</p>
+                        <p class="text-gray-700 mt-1">Data sudah urut, n=9 (ganjil). Median = data ke-(9+1)/2 = data ke-5 = 7</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips & Trick -->
+            <div class="bg-yellow-50 p-6 rounded-xl mb-8">
+                <h2 class="text-xl font-bold mb-3 flex items-center">
+                    <span class="bg-yellow-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3">💡</span>
+                    Tips & Trick
+                </h2>
+                <ul class="space-y-2 list-disc list-inside text-gray-700">
+                    <li>Urutkan data terlebih dahulu.</li>
+                    <li>Perhatikan jumlah data ganjil atau genap.</li>
+                    <li>Untuk data genap, jumlahkan dua nilai tengah lalu bagi dua.</li>
+                    <li>Median tidak dipengaruhi nilai ekstrem.</li>
+                </ul>
+            </div>
+
+            <!-- Latihan Soal -->
+            <div class="bg-white border border-gray-200 p-6 rounded-xl">
+                <h2 class="text-xl font-bold mb-3 flex items-center">
+                    <span class="bg-green-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3">📝</span>
+                    Latihan Soal
+                </h2>
+                <div class="space-y-4">
+                    <div class="border-b pb-3">
+                        <p class="font-medium">1. Data: 2,4,6,8,10,12. Tentukan median!</p>
+                        <p class="text-green-600 mt-2">✓ Jawaban: 7</p>
+                    </div>
+                    <div>
+                        <p class="font-medium">2. Nilai ulangan: 70,75,80,85,90,95. Berapa median?</p>
+                        <p class="text-green-600 mt-2">✓ Jawaban: 82.5</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openVideoModal() {
+            document.getElementById('videoModal').classList.add('show');
+            document.getElementById('videoPlayer').innerHTML = `
+                <iframe 
+                    src="https://www.youtube.com/embed/D-rpi126qPs?autoplay=1" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            `;
+        }
+
+        function closeVideoModal() {
+            document.getElementById('videoModal').classList.remove('show');
+            document.getElementById('videoPlayer').innerHTML = '';
+        }
+
+        document.getElementById('videoModal').addEventListener('click', function(e) {
+            if (e.target === this) closeVideoModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeVideoModal();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materi Mean - Matematika Kelas 11</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        .math-formula {
+            background: linear-gradient(145deg, #f3f4f6, #ffffff);
+            padding: 1.5rem 2rem;
+            border-radius: 1rem;
+            font-family: monospace;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+            display: inline-block;
+        }
+        .math-sub {
+            font-size: 1rem;
+            vertical-align: sub;
+        }
+        .math-fraction {
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+        }
+        .math-fraction span {
+            display: block;
+        }
+        .math-fraction .top {
+            border-bottom: 2px solid currentColor;
+            padding: 0 0.2rem;
+        }
+        .video-btn {
+            background: linear-gradient(135deg, #f97316, #f59e0b);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.3);
+        }
+        .video-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 15px -3px rgba(245, 158, 11, 0.4);
+        }
+        .video-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+        .video-modal.show {
+            display: flex;
+        }
+        .video-container {
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .video-content {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            background: #000;
+        }
+        .video-content iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-poppins">
+    <!-- Video Modal -->
+    <div id="videoModal" class="video-modal">
+        <div class="video-container">
+            <div class="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-4 flex justify-between items-center">
+                <h3 class="font-bold">📺 Video Pembelajaran Mean</h3>
+                <button onclick="closeVideoModal()" class="text-white hover:text-gray-200 text-2xl">&times;</button>
+            </div>
+            <div class="video-content">
+                <div id="videoPlayer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-lg fixed w-full z-50">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-8">
+                    <a href="index.html" class="text-gray-700 hover:text-blue-600 flex items-center">
+                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                        Kembali
+                    </a>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">
+                        MathEdu
+                    </h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="login.html" class="px-6 py-2 border-2 border-blue-600 text-blue-600 rounded-xl font-semibold hover:bg-blue-50 transition">
+                        Login
+                    </a>
+                    <a href="register.html" class="px-6 py-2 bg-gradient-to-r from-blue-600 to-indigo-600 text-white rounded-xl font-semibold hover:shadow-lg transition">
+                        Register
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-4xl mx-auto px-4 pt-24 pb-20">
+        <div class="bg-white rounded-2xl shadow-xl p-8">
+            <!-- Header -->
+            <div class="text-center mb-8">
+                <span class="text-6xl mb-4 inline-block">📈</span>
+                <h1 class="text-4xl font-bold text-blue-600 mb-2">Mean (Rata-rata)</h1>
+            </div>
+
+            <!-- Pengertian -->
+            <div class="bg-blue-50 p-6 rounded-xl mb-8">
+                <h2 class="text-xl font-bold mb-3 flex items-center">
+                    <span class="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3">📖</span>
+                    Pengertian
+                </h2>
+                <p class="text-gray-700 leading-relaxed">
+                    Mean adalah nilai rata-rata dari sekumpulan data. Mean diperoleh dengan menjumlahkan seluruh nilai data kemudian dibagi dengan banyaknya data.
+                </p>
+            </div>
+
+            <!-- Rumus Mean -->
+            <div class="bg-gray-50 p-6 rounded-xl mb-8">
+                <h2 class="text-xl font-bold mb-4 flex items-center">
+                    <span class="bg-gray-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3">📐</span>
+                    Rumus Mean
+                </h2>
+                <div class="flex flex-col items-center space-y-6">
+                    <!-- Rumus 1: Simbol -->
+                    <div class="math-formula">
+                        x̄ = <span class="math-fraction"><span class="top">Σx</span><span>n</span></span>
+                    </div>
+                    
+                    <!-- Rumus 2: Lengkap -->
+                    <div class="math-formula">
+                        x̄ = <span class="math-fraction"><span class="top">x₁ + x₂ + x₃ + ... + xₙ</span><span>n</span></span>
+                    </div>
+                    
+                    <!-- Keterangan -->
+                    <div class="bg-white p-4 rounded-lg text-sm text-gray-600">
+                        <p><strong>Keterangan:</strong></p>
+                        <p>x̄ = mean (rata-rata)</p>
+                        <p>Σx = jumlah seluruh data</p>
+                        <p>n = banyaknya data</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Contoh Soal -->
+            <div class="bg-white border-2 border-blue-200 p-6 rounded-xl mb-8">
+                <div class="flex items-center justify-between mb-4">
+                    <h2 class="text-xl font-bold flex items-center">
+                        <span class="bg-blue-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3">✏️</span>
+                        Contoh Soal
+                    </h2>
+                    <button onclick="openVideoModal()" class="video-btn">
+                        <span>📺</span>
+                        Terapkan Video Pembelajaran
+                        <span>▶️</span>
+                    </button>
+                </div>
+                
+                <div class="space-y-4">
+                    <div>
+                        <p class="font-semibold text-gray-800">Soal:</p>
+                        <p class="text-gray-700 mt-1">Nilai ulangan matematika Andi: 85, 90, 78, 92, 88. Berapakah mean dari nilai Andi?</p>
+                    </div>
+                    
+                    <div>
+                        <p class="font-semibold text-gray-800">Jawaban:</p>
+                        <p class="text-2xl font-bold text-blue-600 mt-1">86.6</p>
+                    </div>
+                    
+                    <div>
+                        <p class="font-semibold text-gray-800">Pembahasan:</p>
+                        <p class="text-gray-700 mt-1">Mean = (85 + 90 + 78 + 92 + 88) / 5 = 433 / 5 = 86.6</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tips & Trick -->
+            <div class="bg-yellow-50 p-6 rounded-xl mb-8">
+                <h2 class="text-xl font-bold mb-3 flex items-center">
+                    <span class="bg-yellow-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3">💡</span>
+                    Tips & Trick
+                </h2>
+                <ul class="space-y-2 list-disc list-inside text-gray-700">
+                    <li>Pastikan semua data sudah tercakup dalam penjumlahan.</li>
+                    <li>Cek kembali hasil pembagian.</li>
+                    <li>Gunakan kalkulator untuk data yang banyak.</li>
+                    <li>Mean sangat dipengaruhi oleh nilai ekstrem (pencilan).</li>
+                </ul>
+            </div>
+
+            <!-- Latihan Soal -->
+            <div class="bg-white border border-gray-200 p-6 rounded-xl">
+                <h2 class="text-xl font-bold mb-3 flex items-center">
+                    <span class="bg-green-600 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3">📝</span>
+                    Latihan Soal
+                </h2>
+                <div class="space-y-4">
+                    <div class="border-b pb-3">
+                        <p class="font-medium">1. Data: 75, 80, 85, 90, 95. Hitung mean!</p>
+                        <p class="text-green-600 mt-2">✓ Jawaban: 85</p>
+                    </div>
+                    <div>
+                        <p class="font-medium">2. Berat badan 5 siswa: 45, 48, 50, 52, 55 kg. Berapa rata-ratanya?</p>
+                        <p class="text-green-600 mt-2">✓ Jawaban: 50 kg</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openVideoModal() {
+            document.getElementById('videoModal').classList.add('show');
+            document.getElementById('videoPlayer').innerHTML = `
+                <iframe 
+                    src="https://www.youtube.com/embed/HJqdq3Te5cs?autoplay=1" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            `;
+        }
+
+        function closeVideoModal() {
+            document.getElementById('videoModal').classList.remove('show');
+            document.getElementById('videoPlayer').innerHTML = '';
+        }
+
+        document.getElementById('videoModal').addEventListener('click', function(e) {
+            if (e.target === this) closeVideoModal();
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') closeVideoModal();
+        });
+    </script>
+</body>
+</html>
